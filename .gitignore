@@ -9,3 +9,7 @@ kama.local.json
 
 # Throwaway prototypes and probes.
 .scratch/
+
+# What the kyoten tool generates from the records, rewritten before every build and never committed.
+src/generated/
+*.generated.kama

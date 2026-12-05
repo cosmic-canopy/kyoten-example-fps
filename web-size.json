@@ -1,0 +1,14 @@
+{
+  "measures": "the game as a player gets it: built for the web through the kyoten tool at --release (`kyoten build <game>/kama.json --release --target WASM`); its wasm plus its JS, each at brotli quality 11, without the page shell or assets (tools/web-size.mjs in kyoten, research/web-baseline.md § Method). Each entry is a size the build had on the emcc it names, and why.",
+  "history": [
+    {
+      "date": "2026-12-05",
+      "kama": "0.9.1068+g41baf742",
+      "emcc": "6.0.13",
+      "wasm": 320502,
+      "js": 22012,
+      "code": 342514,
+      "why": "A1, the hello cube (the first slice's step 10, KYR-14): the first measurement, a gauge against KYR-14's 150 KB, the ratchet per example (KYR-13)"
+    }
+  ]
+}

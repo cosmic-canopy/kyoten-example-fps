@@ -1,0 +1,17 @@
+{
+  "measures": "the game's own lines: every non-blank line, a comment's too, of its kama under src/ and its records under src/ and content/, never what the tool generates, the manifest or an asset (tools/game-lines.mjs in kyoten). Each entry is a count the game had, and why.",
+  "history": [
+    {
+      "date": "2026-12-04",
+      "lines": 15,
+      "files": {
+        "content/cube.records.json": 2,
+        "content/scenes/hello/zone.0.0.records.json": 1,
+        "src/app.kama": 2,
+        "src/cube/cube.kama": 8,
+        "src/cube/cube.records.json": 2
+      },
+      "why": "A1, the hello cube (the first slice's step 10, KYR-14): REFERENCE.md's 15 lines, its package fps"
+    }
+  ]
+}

@@ -4,10 +4,13 @@
   "license": "MIT OR Apache-2.0",
   "kind": "executable",
   "entry": "src/app.kama",
+  "preloadFiles": ["content@/fps/content"],
   "dependencies": {
     "kyoten": { "path": "../../../engine" }
   },
   "modules": {
-    ".": { "visibility": "internal" }
+    ".": { "visibility": "internal" },
+    "cube": { "visibility": "internal", "importsOnly": ["kyoten::frame", "kyoten::world", "generated"] },
+    "generated": { "visibility": "internal", "importsOnly": ["kyoten::world", "kyoten::frame", "std::collections", "cube"] }
   }
 }
