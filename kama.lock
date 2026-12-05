@@ -1,7 +1,10 @@
 {
   "lockVersion": 1,
   "packages": {
+    "@kama/gpu": { "source": "path", "path": "../../../../kama-gpu", "dependencies": ["@kama/window"] },
+    "@kama/graphics": { "source": "path", "path": "../../../../kama-graphics", "dependencies": ["@kama/gpu", "@kama/image", "@kama/window"] },
+    "@kama/image": { "source": "path", "path": "../../../../kama-image", "dependencies": [] },
     "@kama/window": { "source": "path", "path": "../../../../kama-window", "dependencies": [] },
-    "kyoten": { "source": "path", "path": "../../../engine", "dependencies": ["@kama/window"] }
+    "kyoten": { "source": "path", "path": "../../../engine", "dependencies": ["@kama/gpu", "@kama/graphics", "@kama/image", "@kama/window"] }
   }
 }
