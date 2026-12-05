@@ -18,6 +18,15 @@
       "js": 22146,
       "code": 347469,
       "why": "GFX-21's part 4, @kama/graphics' scatter (kama-graphics 7b3d8df), on the same kama and emcc: 4,955 B more, 4,821 of wasm and 134 of JS. Every renderer that draws a flat scene can scatter, so the hello cube carries it though its one record goes up whole; @kama/graphics' cube record attributes its 4,984 B (a flat scene's gathering and dispatch, createComputePipelineAsync and its callback, the scatter's pipeline asked for, a pipeline slot's compute half)"
+    },
+    {
+      "date": "2026-12-05",
+      "kama": "0.9.1068+g41baf742",
+      "emcc": "7.0.0",
+      "wasm": 326557,
+      "js": 22039,
+      "code": 348596,
+      "why": "The Mac Mini's first measurement: kyoten's gate on the Mac builds with emsdk 7.0.0 (AGENTS.kyoten.md § Build, On macOS), where the Windows box's entries are emcc 6.0.13; the same kama (0.9.1068) and the same game as 9b93df0"
     }
   ]
 }
