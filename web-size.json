@@ -27,6 +27,15 @@
       "js": 22039,
       "code": 348596,
       "why": "The Mac Mini's first measurement: kyoten's gate on the Mac builds with emsdk 7.0.0 (AGENTS.kyoten.md § Build, On macOS), where the Windows box's entries are emcc 6.0.13; the same kama (0.9.1068) and the same game as 9b93df0"
+    },
+    {
+      "date": "2026-12-05",
+      "kama": "0.9.1068+g41baf742",
+      "emcc": "6.0.13",
+      "wasm": 325549,
+      "js": 22146,
+      "code": 347695,
+      "why": "The empty world's frame (kyoten's docs/design/rendering.md § Decided, 2026-12-05, built in the sixty-third session): a frame is complete when every view drew and nothing missed, its draws possibly none, and a world with no camera writes no frame and says why, so every game links View.drawn and the refusal's message: 226 B more of wasm on the same kama (0.9.1068) and emcc (6.0.13), the JS unchanged"
     }
   ]
 }
