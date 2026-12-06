@@ -36,6 +36,15 @@
       "js": 22146,
       "code": 347695,
       "why": "The empty world's frame (kyoten's docs/design/rendering.md § Decided, 2026-12-05, built in the sixty-third session): a frame is complete when every view drew and nothing missed, its draws possibly none, and a world with no camera writes no frame and says why, so every game links View.drawn and the refusal's message: 226 B more of wasm on the same kama (0.9.1068) and emcc (6.0.13), the JS unchanged"
+    },
+    {
+      "date": "2026-12-06",
+      "kama": "0.9.1068+g41baf742",
+      "emcc": "7.0.0",
+      "wasm": 326088,
+      "js": 22039,
+      "code": 348127,
+      "why": "The empty world's frame (kyoten's docs/design/rendering.md § Decided, 2026-12-05, built in its sixty-third session, kyoten 1655064) on emcc 7.0.0: 469 B less of wasm on the same kama (0.9.1068) and emcc, the JS unchanged, where on emcc 6.0.13 it is 226 B more (the entry before). Measured on the Mac with only that change undone (engine/src/platform/screen.kama at kyoten 2cad245): 348,596 B, this emcc's first entry to the byte, so the change alone moves it, by opposite signs on the two emcc versions"
     }
   ]
 }
