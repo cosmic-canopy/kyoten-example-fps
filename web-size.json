@@ -45,6 +45,15 @@
       "js": 22039,
       "code": 348127,
       "why": "The empty world's frame (kyoten's docs/design/rendering.md § Decided, 2026-12-05, built in its sixty-third session, kyoten 1655064) on emcc 7.0.0: 469 B less of wasm on the same kama (0.9.1068) and emcc, the JS unchanged, where on emcc 6.0.13 it is 226 B more (the entry before). Measured on the Mac with only that change undone (engine/src/platform/screen.kama at kyoten 2cad245): 348,596 B, this emcc's first entry to the byte, so the change alone moves it, by opposite signs on the two emcc versions"
+    },
+    {
+      "date": "2026-12-06",
+      "kama": "0.9.1073+g07679969",
+      "emcc": "6.0.13",
+      "wasm": 325576,
+      "js": 22146,
+      "code": 347722,
+      "why": "The zone grid (kyoten's docs/design/components.md § Decided, 2026-12-06, its physics.md's question 15, built in the sixty-fifth session): the generated world holds the scene's zone size as the world component kyoten::world::ZoneGrid, made by ZoneGrid.of, where it held an int32 it checked itself, so the zone-size assert's location names zone_grid.kama in place of fps.world.generated.kama, which compressed beside the other generated files' names: 27 B more of wasm after brotli, 13 B more raw, on kama 0.9.1073 and emcc 6.0.13, the JS unchanged. The world the committed tool generates, built on the same engine, measures the last record's 347,695 B, so the grid is the whole of it"
     }
   ]
 }
