@@ -54,6 +54,15 @@
       "js": 22146,
       "code": 347722,
       "why": "The zone grid (kyoten's docs/design/components.md § Decided, 2026-12-06, its physics.md's question 15, built in the sixty-fifth session): the generated world holds the scene's zone size as the world component kyoten::world::ZoneGrid, made by ZoneGrid.of, where it held an int32 it checked itself, so the zone-size assert's location names zone_grid.kama in place of fps.world.generated.kama, which compressed beside the other generated files' names: 27 B more of wasm after brotli, 13 B more raw, on kama 0.9.1073 and emcc 6.0.13, the JS unchanged. The world the committed tool generates, built on the same engine, measures the last record's 347,695 B, so the grid is the whole of it"
+    },
+    {
+      "date": "2026-12-07",
+      "kama": "0.9.1073+g07679969",
+      "emcc": "7.0.3",
+      "wasm": 326834,
+      "js": 21892,
+      "code": 348726,
+      "why": "This Windows machine's emsdk moved from 6.0.13 to 7.0.3 on 2026-12-07 (05:45, outside kyoten's session), so the gate's web legs now build with emcc 7.0.3: its first measurement here, on the same kama (0.9.1073) and the same game as the 6.0.13 entry of 2026-12-06 (e3cab38). Nothing in kyoten's change of that day reaches fps's web code: the engine's new cxxflags reach C++ files alone, and fps compiles none."
     }
   ]
 }
