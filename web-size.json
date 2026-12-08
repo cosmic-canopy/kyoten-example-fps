@@ -81,6 +81,15 @@
       "js": 21984,
       "code": 604735,
       "why": "The transform's interface (kyoten's docs/design/components.md § Decided, 2026-12-07, questions 4, 6 and 8; KYR-62's first piece): kyoten::world::Transform is a contract over the kinds, and the component it was is kyoten::world::WorldTransform, so the generated code names the world kind, its column worldTransform, and a processor taking Transform t is handed the row's WorldTransform. Measured on the same kama (0.9.1085) and emcc (7.0.3) as the entry before, with nothing else between them."
+    },
+    {
+      "date": "2026-12-08",
+      "kama": "0.9.1085+g30480394",
+      "emcc": "7.0.4",
+      "wasm": 582853,
+      "js": 21910,
+      "code": 604763,
+      "why": "The Mac Mini moved to emsdk 7.0.4 (the owner, 2026-12-08: the same emsdk as kama's own session on this machine, whose CI takes the newest; @kama/gpu's bindings checked against 7.0.4's header, tools/check-bindings.sh green), where the other entries' emcc is 6.0.13, 7.0.0 and 7.0.3; the same kama, 0.9.1085, and the same game: 28 B over its 7.0.3 entry (604,735 B)"
     }
   ]
 }
