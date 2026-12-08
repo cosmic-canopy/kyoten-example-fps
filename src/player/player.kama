@@ -1,4 +1,4 @@
-import { std::math::Vec3, kyoten::world::Transform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
+import { std::math::Vec3, kyoten::world::WorldTransform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
          kyoten::physics::CharacterGround, kyoten::physics::GroundState, fps::generated::Actions };
 export { Walker, walk };
 
@@ -15,7 +15,7 @@ type value Walker {
 
 // Each step: look turns the body, and the character is asked for its velocity, move along the way the body faces, the
 // fall carried from the physics module's answer, and a jump from the ground.
-fn void walk(ref Transform body, ref CharacterMotion motion, const ref CharacterGround ground, const ref Walker walker,
+fn void walk(ref WorldTransform body, ref CharacterMotion motion, const ref CharacterGround ground, const ref Walker walker,
              const ref Actions input, const ref Time time) {
     body.rotateY(by: 0.0 - input.look.x * walker.turn);
     bool standing = ground.state == GroundState::Ground;

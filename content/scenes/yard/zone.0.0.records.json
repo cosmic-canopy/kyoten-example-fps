@@ -1,6 +1,6 @@
 { "place": {
-    "floor":  { "prefab": "block", "values": { "Transform": { "position": { "y": -0.5 }, "scale": { "x": 20, "y": 1, "z": 20 } },
+    "floor":  { "prefab": "block", "values": { "WorldTransform": { "position": { "y": -0.5 }, "scale": { "x": 20, "y": 1, "z": 20 } },
                                                "Material": { "color": { "r": 0.15, "g": 0.55, "b": 0.15 } } } },
-    "crate":  { "prefab": "block", "values": { "Transform": { "position": { "y": 1, "z": -5 }, "scale": { "x": 2, "y": 2, "z": 2 } },
+    "crate":  { "prefab": "block", "values": { "WorldTransform": { "position": { "y": 1, "z": -5 }, "scale": { "x": 2, "y": 2, "z": 2 } },
                                                "Material": { "color": { "r": 0.1, "g": 0.2, "b": 0.9 } } } },
-    "player": { "prefab": "player", "values": { "Transform": { "position": { "y": 1 } } } } } }
+    "player": { "prefab": "player", "values": { "WorldTransform": { "position": { "y": 1 } } } } } }

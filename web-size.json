@@ -72,6 +72,15 @@
       "js": 21964,
       "code": 604420,
       "why": "The player walks (kyoten's first slice, step 12, its first part; kyoten's docs/design/examples.md § Decided, 2026-12-07): the game names physics_jolt::Jolt as its physics backend, so kyoten's physics module, Jolt's adapter and Jolt itself (@kama/jolt, Jolt v5.6.0 through joltc, its cross-platform deterministic mode on) join the web code, with the game's player module and its input. The hello cube this record measured until now lives in kyoten, templates/hello-cube, with a record of its own, 348,734 B on the same kama and emcc: the difference is what a game pays on the web for a physics world with a character in it."
+    },
+    {
+      "date": "2026-12-07",
+      "kama": "0.9.1085+g30480394",
+      "emcc": "7.0.3",
+      "wasm": 582751,
+      "js": 21984,
+      "code": 604735,
+      "why": "The transform's interface (kyoten's docs/design/components.md § Decided, 2026-12-07, questions 4, 6 and 8; KYR-62's first piece): kyoten::world::Transform is a contract over the kinds, and the component it was is kyoten::world::WorldTransform, so the generated code names the world kind, its column worldTransform, and a processor taking Transform t is handed the row's WorldTransform. Measured on the same kama (0.9.1085) and emcc (7.0.3) as the entry before, with nothing else between them."
     }
   ]
 }
