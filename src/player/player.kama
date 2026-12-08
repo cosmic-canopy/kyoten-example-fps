@@ -1,0 +1,26 @@
+import { std::math::Vec3, kyoten::world::Transform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
+         kyoten::physics::CharacterGround, kyoten::physics::GroundState, fps::generated::Actions };
+export { Walker, walk };
+
+// How the player walks, the game's own: metres a second, the fall's metres a second squared, and the radians its body
+// turns for each unit of look.
+@generate(Serializable, Deserializable)
+type value Walker {
+    @field public float32 speed = 5;
+    @field public float32 jump = 5;
+    @field public float32 gravity = 15;
+    @field public float32 turn = 0.002;
+    public default ctor make() { }
+}
+
+// Each step: look turns the body, and the character is asked for its velocity, move along the way the body faces, the
+// fall carried from the physics module's answer, and a jump from the ground.
+fn void walk(ref Transform body, ref CharacterMotion motion, const ref CharacterGround ground, const ref Walker walker,
+             const ref Actions input, const ref Time time) {
+    body.rotateY(by: 0.0 - input.look.x * walker.turn);
+    bool standing = ground.state == GroundState::Ground;
+    float32 fall = standing ? 0.0 : ground.velocity.y - walker.gravity * time.dt;
+    if (standing && input.jump.pressed) { fall = walker.jump; }
+    Vec3 along = body.rotation.rotate(v: Vec3.of(x: input.move.x, y: 0.0, z: 0.0 - input.move.y));
+    motion.velocity = Vec3.of(x: along.x * walker.speed, y: fall, z: along.z * walker.speed);
+}

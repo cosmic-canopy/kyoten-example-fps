@@ -12,6 +12,19 @@
         "src/cube/cube.records.json": 2
       },
       "why": "A1, the hello cube (the first slice's step 10, KYR-14): REFERENCE.md's 15 lines, its package fps"
+    },
+    {
+      "date": "2026-12-07",
+      "lines": 41,
+      "files": {
+        "content/fps.records.json": 6,
+        "content/scenes/yard/zone.0.0.records.json": 6,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/player.kama": 24,
+        "src/player/player.records.json": 2
+      },
+      "why": "The player walks (kyoten's first slice, step 12, its first part; kyoten's docs/design/examples.md § Decided, 2026-12-07): the hello cube's 15 lines left for kyoten's templates/hello-cube, and the game's own are now the player's module (Walker, a component, and walk, a processor), the record naming Jolt as its physics backend, the block and player prefabs with the bindings of move, look and jump, and the yard's one zone, a floor, a crate and the player."
     }
   ]
 }

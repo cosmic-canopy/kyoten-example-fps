@@ -1,2 +1,0 @@
-{ "prefabs":  { "cube": { "Mesh": { "shape": "Box" }, "Spin": { "rate": 2 }, "Actions": { "player": 1 } } },
-  "bindings": { "faster": { "keyboard": "ArrowUp", "gamepad": "RightShoulder" } } }

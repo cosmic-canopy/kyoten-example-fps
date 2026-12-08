@@ -63,6 +63,15 @@
       "js": 21892,
       "code": 348726,
       "why": "This Windows machine's emsdk moved from 6.0.13 to 7.0.3 on 2026-12-07 (05:45, outside kyoten's session), so the gate's web legs now build with emcc 7.0.3: its first measurement here, on the same kama (0.9.1073) and the same game as the 6.0.13 entry of 2026-12-06 (e3cab38). Nothing in kyoten's change of that day reaches fps's web code: the engine's new cxxflags reach C++ files alone, and fps compiles none."
+    },
+    {
+      "date": "2026-12-07",
+      "kama": "0.9.1085+g30480394",
+      "emcc": "7.0.3",
+      "wasm": 582456,
+      "js": 21964,
+      "code": 604420,
+      "why": "The player walks (kyoten's first slice, step 12, its first part; kyoten's docs/design/examples.md § Decided, 2026-12-07): the game names physics_jolt::Jolt as its physics backend, so kyoten's physics module, Jolt's adapter and Jolt itself (@kama/jolt, Jolt v5.6.0 through joltc, its cross-platform deterministic mode on) join the web code, with the game's player module and its input. The hello cube this record measured until now lives in kyoten, templates/hello-cube, with a record of its own, 348,734 B on the same kama and emcc: the difference is what a game pays on the web for a physics world with a character in it."
     }
   ]
 }

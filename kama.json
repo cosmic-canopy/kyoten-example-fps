@@ -5,12 +5,14 @@
   "kind": "executable",
   "entry": "src/app.kama",
   "preloadFiles": ["content@/fps/content"],
+  "debug": { "optimize": ["@kama/jolt"] },
   "dependencies": {
-    "kyoten": { "path": "../../../engine" }
+    "kyoten": { "path": "../../../engine" },
+    "@kyoten/physics_jolt": { "path": "../../../physics_jolt" }
   },
   "modules": {
     ".": { "visibility": "internal" },
-    "cube": { "visibility": "internal", "importsOnly": ["kyoten::frame", "kyoten::world", "generated"] },
-    "generated": { "visibility": "internal", "importsOnly": ["kyoten::world", "kyoten::frame", "std::collections", "cube"] }
+    "player": { "visibility": "internal", "importsOnly": ["std::math", "kyoten::frame", "kyoten::world", "kyoten::physics", "generated"] },
+    "generated": { "visibility": "internal", "importsOnly": ["kyoten::world", "kyoten::frame", "kyoten::physics", "physics_jolt", "std::collections", "std::math", "player"] }
   }
 }

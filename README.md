@@ -4,34 +4,35 @@ A first-person shooter built on [kyoten](https://kyotenengine.com), and a starti
 engine manager offers each example as a project you can download and build on. It consumes the engine the way any
 game would, so the engine is exercised from the outside and never shaped around one game.
 
-**Status: A1, the hello cube.** A white cube at the origin turns about its vertical axis at 2 radians a second, and
-faster while the up arrow or a pad's right shoulder is held. The engine supplies everything else: the window or the
-page's canvas, the camera 4 m back, the sun and the ambient light, the cube's lit material, and player 1 on the
-keyboard and the first pad pressed. The same code runs natively and in the browser. Next comes A2, the level, then
-B, the replay (`docs/design/examples.md` in the kyoten repository).
+**Status: the player walks.** You stand in a yard, a green floor with a blue crate ahead, and walk it in first
+person: W, A, S and D or a pad's left stick move you, the mouse or the right stick turns you, and Space or a pad's
+South jumps. The crate stops you, and so does the ground. Physics is kyoten's, with Jolt behind it, which the game
+names in one record and never imports. The same code runs natively and in the browser. The camera rides the player's
+own entity, at its feet, until the player's head is a child of it: that is next, then the level from a glTF file
+(`docs/design/examples.md` in the kyoten repository). The hello cube this repository started as lives in kyoten now,
+`templates/hello-cube`.
 
 ## What the game writes
-
-Fifteen lines, in five files. kyoten holds them to that count, and to the size of the web build, as the hello cube's
-milestone (KYR-14):
 
 | File | What it says |
 |---|---|
 | `src/app.kama` | `main`, which calls the `run` kyoten generates beside it |
-| `src/cube/cube.kama` | `Spin`, a component, and `turn`, a processor: each step it turns the cube by its rate, and adds to the rate while `faster` is held |
-| `src/cube/cube.records.json` | `turn` runs in the Update phase; `faster` is a digital action |
-| `content/cube.records.json` | the `cube` prefab: a box `Mesh`, `Spin` at 2, driven by player 1; and `faster`'s bindings |
-| `content/scenes/hello/zone.0.0.records.json` | the scene's one zone, which places the cube |
+| `src/fps.records.json` | the game's physics backend: `kyoten::physics::Physics` is `physics_jolt::Jolt` |
+| `src/player/player.kama` | `Walker`, a component: how fast the player walks, jumps, falls and turns. `walk`, a processor: each step the look turns the body, and the character is asked for its velocity, move along the way the body faces, the fall carried from the physics module's answer, and a jump from the ground |
+| `src/player/player.records.json` | `walk` runs in the Update phase; `move` and `look` are two-axis actions, `look` a delta, and `jump` a digital one |
+| `content/fps.records.json` | the app's title and what every world starts with, the engine's sun; the `block` prefab, a box that is drawn and collides; the `player` prefab, a character with a camera, driven by player 1, the cursor locked; and the three actions' bindings |
+| `content/scenes/yard/zone.0.0.records.json` | the yard's one zone: the floor and the crate, each a `block` sized and coloured where it is placed, and the player a metre up |
 
-The files carry no comments, since every non-blank line counts. `lines.json` and `web-size.json` are the two
-records: the count and the web code's size the game last had, and why.
+`lines.json` and `web-size.json` are the two records: the count of the game's own lines and the web code's size it
+last had, and why. kyoten's gate holds the game to both, and plays it by script: `--input` hands a run a keyboard, a
+mouse and a pad, so its cases walk, jump and turn with no person and no window.
 
 ## Building it today
 
 **Each kyoten example is its own repository.** The engine is not published yet, so this one depends on it by path
 (`"kyoten": { "path": "../../../engine" }`) and builds **inside a kyoten checkout, as `examples/games/fps`**, with the
-packages the engine depends on by path cloned beside kyoten (`kama-window`, `kama-gpu`, `kama-image`,
-`kama-graphics`). kyoten's `.gitignore` leaves `examples/games/` out, so examples never weigh on an engine-only
+packages the engine depends on by path cloned beside kyoten (`kama-window`, `kama-gpu`,
+`kama-graphics`, `kama-jolt`). kyoten's `.gitignore` leaves `examples/games/` out, so examples never weigh on an engine-only
 checkout.
 
 A game builds through the `kyoten` tool, which writes the game's generated code from its records, then runs kama:
@@ -49,10 +50,18 @@ tools/kyoten/out/kyoten run examples/games/fps/kama.json --kama "$(command -v ka
 
 Natively the program needs wgpu-native's library on `PATH`, and on Windows DXC's `dxcompiler.dll` beside it, as
 kyoten's `AGENTS.kyoten.md` § Build says. After `--`, a run takes kyoten's options: `--no-window` draws with no
-window, `--fixed-fps 60 --quit-after 30` runs 30 frames of exactly a 60th of a second, and `--write-frame <file>`
-writes the last one as a PNG.
+window, `--fixed-fps 60 --quit-after 30` runs 30 frames of exactly a 60th of a second, `--write-frame <file>`
+writes the last one as a PNG, and `--input 30:keyboard.KeyW=1,90:keyboard.KeyW=0` holds W from frame 30 to frame 90.
+
+A debug build compiles Jolt optimized (`"debug": { "optimize": ["@kama/jolt"] }` in `kama.json`), since at `-O0` it
+steps about three times slower; the game's own code stays at `-O0` for the debugger.
 
 Once the engine is published, an example depends on a released engine version, and the engine manager hands out a
 standalone copy (`docs/design/version-manager.md` in kyoten).
+
+**A build of this game holds other people's code,** and their notices go with any copy of it you hand out: Jolt
+Physics and joltc (both MIT), since the game names Jolt as its physics backend, in kyoten's
+`physics_jolt/THIRD-PARTY-NOTICES.md`, and musl's math functions, as every program on kyoten does, in kyoten's
+`engine/THIRD-PARTY-NOTICES.md`. This repository holds none of that code itself.
 
 Licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
