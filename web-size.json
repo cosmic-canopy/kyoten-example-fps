@@ -126,6 +126,15 @@
       "js": 21965,
       "code": 604956,
       "why": "@kama/gpu's read-only depth held writable on Direct3D 12, B in its stopgap A's place (kama-gpu e8b9aa1, its AGENTS.gpu.md item 13; question 3 of kyoten's sixty-seventh session): natively on Direct3D 12 below wgpu-native 30 a read-only depth-stencil attachment on a texture made without TextureBinding is begun writable, loaded and stored, and a pipeline writing what it holds is refused, every texture made as asked. Its hold, the pipeline's write facts and the view's texture usage are compiled into every build, though only a native Direct3D 12 device holds an attachment, and go with GPU-21. On the same kama (0.9.1085) and @kama/graphics' same source (its c4cd134 changes its tests and its cube alone), measured on the Windows box against the entry before, the same game at kama-gpu 9b47ee4: 189 B more on 7.0.3, wasm 582,848 to 582,991 and JS 21,919 to 21,965."
+    },
+    {
+      "date": "2026-12-09",
+      "kama": "0.9.1103+ga664c29b",
+      "emcc": "7.0.4",
+      "wasm": 583431,
+      "js": 21946,
+      "code": 605377,
+      "why": "kyoten's bump to kama 0.9.1103 from 0.9.1085 (its sixty-seventh session's question 1; kyoten's .kama-version) with the kyoten tool's port to kama query's schemas 2 and 3, which reads Jolt's adapter by its module's name (kyoten's KY-80), the game's own source and its packages' code unchanged: 629 B over the entry before (604,748 B on 0.9.1085), 648 B more of wasm and 19 B less of JS, kama's own change across the 18 versions, not bisected. Measured on the Windows box as built, its JS with CRLF line endings; with its JS made LF, as CI's Linux and macOS runners build it, it measures 605,331 B, so this entry is the larger form and holds every host (kyoten's KY-79)"
     }
   ]
 }
