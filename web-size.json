@@ -90,6 +90,24 @@
       "js": 21910,
       "code": 604763,
       "why": "The Mac Mini moved to emsdk 7.0.4 (the owner, 2026-12-08: the same emsdk as kama's own session on this machine, whose CI takes the newest; @kama/gpu's bindings checked against 7.0.4's header, tools/check-bindings.sh green), where the other entries' emcc is 6.0.13, 7.0.0 and 7.0.3; the same kama, 0.9.1085, and the same game: 28 B over its 7.0.3 entry (604,735 B)"
+    },
+    {
+      "date": "2026-12-08",
+      "kama": "0.9.1085+g30480394",
+      "emcc": "7.0.3",
+      "wasm": 582848,
+      "js": 21919,
+      "code": 604767,
+      "why": "@kama/gpu's read-only depth stopgap (kama-gpu 62aa9d5, its AGENTS.gpu.md item 13: on wgpu-native before 30, natively on Direct3D 12 alone, a depth or stencil texture made for rendering alone gains TextureBinding, its reported usage unchanged; the web build carries the check, which adds nothing there) and @kama/graphics' render depth made for rendering alone (kama-graphics 76ca38a, its depthTexture, without the TextureBinding it added as its own workaround), on the same kama (0.9.1085). Measured on the Windows box against the entry before (604,735 B, reproduced here to the byte at the packages' commits before, kama-gpu b17ac5b and kama-graphics fbdf755): 32 B more, 97 B more of wasm and 65 B less of JS."
+    },
+    {
+      "date": "2026-12-08",
+      "kama": "0.9.1085+g30480394",
+      "emcc": "7.0.4",
+      "wasm": 582826,
+      "js": 21919,
+      "code": 604745,
+      "why": "@kama/gpu's read-only depth stopgap (kama-gpu 62aa9d5, its AGENTS.gpu.md item 13: on wgpu-native before 30, natively on Direct3D 12 alone, a depth or stencil texture made for rendering alone gains TextureBinding, its reported usage unchanged; the web build carries the check, which adds nothing there) and @kama/graphics' render depth made for rendering alone (kama-graphics 76ca38a, its depthTexture, without the TextureBinding it added as its own workaround), on the same kama (0.9.1085). Measured on the Windows box against the same game at the packages' commits before (kama-gpu b17ac5b, kama-graphics fbdf755), 604,837 B there: 92 B less, 27 B less of wasm and 65 B less of JS. That is 18 B under the entry before (604,763 B), measured on the Mac, whose JS is 74 B smaller for the same game: emcc writes the JS with CRLF line endings on Windows and LF elsewhere (its --output-eol defaults to the host's; kyoten's KY-79), the wasm the same to the byte, so this entry holds every host."
     }
   ]
 }
