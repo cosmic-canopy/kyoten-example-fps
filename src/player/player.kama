@@ -1,4 +1,4 @@
-import { std::math::Vec3, kyoten::world::WorldTransform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
+import { std::math::F32Vec3, kyoten::world::WorldTransform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
          kyoten::physics::CharacterGround, kyoten::physics::GroundState, fps::generated::Actions };
 export { Walker, walk };
 
@@ -21,6 +21,6 @@ fn void walk(ref WorldTransform body, ref CharacterMotion motion, const ref Char
     bool standing = ground.state == GroundState::Ground;
     float32 fall = standing ? 0.0 : ground.velocity.y - walker.gravity * time.dt;
     if (standing && input.jump.pressed) { fall = walker.jump; }
-    Vec3 along = body.rotation.rotate(v: Vec3.of(x: input.move.x, y: 0.0, z: 0.0 - input.move.y));
-    motion.velocity = Vec3.of(x: along.x * walker.speed, y: fall, z: along.z * walker.speed);
+    F32Vec3 along = body.rotation.rotate(v: F32Vec3.of(x: input.move.x, y: 0.0, z: 0.0 - input.move.y));
+    motion.velocity = F32Vec3.of(x: along.x * walker.speed, y: fall, z: along.z * walker.speed);
 }
