@@ -135,6 +135,15 @@
       "js": 21946,
       "code": 605377,
       "why": "kyoten's bump to kama 0.9.1103 from 0.9.1085 (its sixty-seventh session's question 1; kyoten's .kama-version) with the kyoten tool's port to kama query's schemas 2 and 3, which reads Jolt's adapter by its module's name (kyoten's KY-80), the game's own source and its packages' code unchanged: 629 B over the entry before (604,748 B on 0.9.1085), 648 B more of wasm and 19 B less of JS, kama's own change across the 18 versions, not bisected. Measured on the Windows box as built, its JS with CRLF line endings; with its JS made LF, as CI's Linux and macOS runners build it, it measures 605,331 B, so this entry is the larger form and holds every host (kyoten's KY-79)"
+    },
+    {
+      "date": "2026-12-09",
+      "kama": "0.9.1111+g6e2992f4",
+      "emcc": "7.0.4",
+      "wasm": 583431,
+      "js": 21900,
+      "code": 605331,
+      "why": "kyoten's bump to kama 0.9.1111 from 0.9.1103 (its sixty-ninth session's question 1; kyoten's .kama-version), the game's own source and its packages' code unchanged: a web build's JS now ends its lines in LF on every host (kama's KR-490, 0.9.1104, closing kyoten's KY-79), so its JS built on the Windows box is 21,900 B, 46 B under the entry before's CRLF form, and its wasm the same to the byte: 605,331 B, the LF form the entry before measured, one number on every host. Nothing else in the eight versions moved it."
     }
   ]
 }
