@@ -162,6 +162,15 @@
       "js": 21901,
       "code": 610911,
       "why": "KYR-62 part 1 (kyoten ecd0dd0, 5635708, 0a5e97b): the content reader reads a prefab's children, linked into every game, and the loader makes each entity through a tree function; with kama 0.9.1113, whose std::math types are renamed F32Vec3 and the like, in player.kama too. Built together, not bisected"
+    },
+    {
+      "date": "2026-12-10",
+      "kama": "0.9.1113+gec35da78",
+      "emcc": "7.0.4",
+      "wasm": 589762,
+      "js": 21878,
+      "code": 611640,
+      "why": "kyoten's a8c6ef9, a collider placed at its entity's world place, of either kind of transform (kyoten's docs/design/physics.md § Decided, 2026-12-07, item 1): kyoten::physics::addCollider, Collider's gain hook, reads the place through the transform's interface, Transform.world(), and Physics.addCollider takes a WorldPlace, its box half its scale's magnitudes, turned by std::math's nearestTo of its 3 × 3 part, linked into fps through its walls' colliders. 729 B over 610,911 B on emcc 7.0.4, 752 B more of wasm and 23 B less of JS, on the same kama (0.9.1113): the only engine source changed since the entry before, the game's generated files byte for byte as before (KYR-62 part 2's pass and the moving collider's refusal generate nothing in fps, which holds no relative transform and no collider anything moves), its own source and its packages' code unchanged"
     }
   ]
 }
