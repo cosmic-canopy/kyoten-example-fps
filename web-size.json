@@ -144,6 +144,15 @@
       "js": 21900,
       "code": 605331,
       "why": "kyoten's bump to kama 0.9.1111 from 0.9.1103 (its sixty-ninth session's question 1; kyoten's .kama-version), the game's own source and its packages' code unchanged: a web build's JS now ends its lines in LF on every host (kama's KR-490, 0.9.1104, closing kyoten's KY-79), so its JS built on the Windows box is 21,900 B, 46 B under the entry before's CRLF form, and its wasm the same to the byte: 605,331 B, the LF form the entry before measured, one number on every host. Nothing else in the eight versions moved it."
+    },
+    {
+      "date": "2026-12-10",
+      "kama": "0.9.1111+g6e2992f4",
+      "emcc": "7.0.4",
+      "wasm": 583121,
+      "js": 21900,
+      "code": 605021,
+      "why": "KYR-62's next piece in the engine (kyoten 3cef4c2, 9406f1d and cb5dc8b), the game's own source and its packages' code unchanged and none of it named by the game: 310 B of wasm under the entry before, the JS the same. Bisected by commit: the frame tier's WorldPlace moved nothing; world() and relative() on the Transform interface and WorldTransform, -58 B; RelativeTransform and placeChild, -252 B. The hello cube moved by the same two commits -391 B, then +431 B, so the bytes are the optimizer's over the changed transform file, not code either game runs. Lowered so the record keeps identifying growth."
     }
   ]
 }
