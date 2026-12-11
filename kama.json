@@ -12,7 +12,7 @@
   },
   "modules": {
     ".": { "visibility": "internal" },
-    "player": { "visibility": "internal", "importsOnly": ["std::math", "kyoten::frame", "kyoten::world", "kyoten::physics", "generated"] },
+    "player": { "visibility": "internal", "importsOnly": ["std::math", "std::num", "kyoten::frame", "kyoten::world", "kyoten::physics", "generated"] },
     "generated": { "visibility": "internal", "importsOnly": ["kyoten::world", "kyoten::frame", "kyoten::physics", "physics_jolt", "std::collections", "std::math", "player"] }
   }
 }

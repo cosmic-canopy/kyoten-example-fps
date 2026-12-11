@@ -1,6 +1,7 @@
-import { std::math::F32Vec3, kyoten::world::WorldTransform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
+import { std::math::F32Vec3, std::math::F32Quat, std::num::clamp, kyoten::world::WorldTransform,
+         kyoten::world::RelativeTransform, kyoten::frame::Time, kyoten::physics::CharacterMotion,
          kyoten::physics::CharacterGround, kyoten::physics::GroundState, fps::generated::Actions };
-export { Walker, walk };
+export { Walker, walk, Head, tilt };
 
 // How the player walks, the game's own: metres a second, the fall's metres a second squared, and the radians its body
 // turns for each unit of look.
@@ -23,4 +24,21 @@ fn void walk(ref WorldTransform body, ref CharacterMotion motion, const ref Char
     if (standing && input.jump.pressed) { fall = walker.jump; }
     F32Vec3 along = body.rotation.rotate(v: F32Vec3.of(x: input.move.x, y: 0.0, z: 0.0 - input.move.y));
     motion.velocity = F32Vec3.of(x: along.x * walker.speed, y: fall, z: along.z * walker.speed);
+}
+
+// How the player's head tilts, the game's own: the radians it tilts for each unit of look, how far it may tilt up or
+// down, 89°, short of straight up and down, and its pitch, up positive, which `tilt` keeps.
+@generate(Serializable, Deserializable)
+type value Head {
+    @field public float32 turn = 0.002;
+    @field public float32 limit = 1.553343;
+    @field public float32 pitch = 0;
+    public default ctor make() { }
+}
+
+// Each step: look tilts the head about its own X axis, up for up, its pitch kept as a number and held within its
+// limit, and the head's rotation made from it, never read back.
+fn void tilt(ref RelativeTransform transform, ref Head head, const ref Actions input) {
+    head.pitch = clamp(x: head.pitch + input.look.y * head.turn, lo: 0.0 - head.limit, hi: head.limit);
+    transform.rotation = F32Quat.fromAxisAngle(axis: F32Vec3.unitX(), rad: head.pitch);
 }

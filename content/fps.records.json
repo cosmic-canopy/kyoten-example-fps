@@ -1,7 +1,7 @@
 { "app":      { "title": "kyoten FPS", "start": ["sun"] },
   "prefabs":  { "block":  { "Collider": {}, "Mesh": { "shape": "Box" } },
                 "player": { "Character": {}, "Walker": {}, "Actions": { "player": 1 }, "Cursor": { "player": 1, "mode": "Locked" },
-                            "children": { "head": { "RelativeTransform": { "position": { "y": 1.6 } }, "Camera": {} } } } },
+                            "children": { "head": { "RelativeTransform": { "position": { "y": 1.6 } }, "Camera": {}, "Actions": { "player": 1 }, "Head": {} } } } },
   "bindings": { "move": { "keyboard": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD" }, "gamepad": { "x": "LeftX", "y": "LeftY" } },
                 "look": { "mouse": "Motion", "gamepad": { "x": "RightX", "y": "RightY", "filters": [ { "scale": 1500 } ] } },
                 "jump": { "keyboard": "Space", "gamepad": "South" } } }

@@ -38,6 +38,19 @@
         "src/player/player.records.json": 2
       },
       "why": "The player's head carries its camera (kyoten's KYR-62, part 4; its docs/design/components.md § Decided, 2026-12-09, questions 3 and 4): the camera moves from the player's own entity, at its feet, to a child of it 1.6 m up, a relative transform, written in the player prefab's children: one line more."
+    },
+    {
+      "date": "2026-12-11",
+      "lines": 58,
+      "files": {
+        "content/fps.records.json": 7,
+        "content/scenes/yard/zone.0.0.records.json": 6,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/player.kama": 40,
+        "src/player/player.records.json": 2
+      },
+      "why": "The player looks up and down (kyoten's KYR-62; its docs/design/components.md § Decided, 2026-12-07, item 2, the granular form): the head child carries the player's Actions and Head, a component of the game's own holding its pitch, and tilt, a processor beside walk, turns the head about its X axis by the look, its pitch kept as a number and held at 89° up and down with std::num's clamp. player.kama gains Head and tilt, 16 lines with the import that grew; the records name them on lines they had."
     }
   ]
 }
