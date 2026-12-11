@@ -180,6 +180,15 @@
       "js": 21878,
       "code": 612071,
       "why": "KYR-62, part 3, first commit in kyoten (components.md § Decided, 2026-12-09, point 3): the render list carries a drawn mesh's world place, its 3 × 3 part and its offset, which the extract builds from a world transform blended at the frame's time and the platform lays out as its matrix, where it carried a pose and a scale: 431 B more"
+    },
+    {
+      "date": "2026-12-11",
+      "kama": "0.9.1113+gec35da78",
+      "emcc": "7.0.4",
+      "wasm": 595635,
+      "js": 21920,
+      "code": 617555,
+      "why": "The player's head carries its camera (kyoten's KYR-62, part 4; its docs/design/components.md § Decided, 2026-12-09, questions 3 and 4): a child of the player 1.6 m up, a relative transform, so fps holds a relative family for the first time and its generated world gains what kyoten generates for one: the loader making each placement's children, the end-of-step pass placing the head where its chain moved, and the extract composing the camera's place, each level blended at the frame's time. 5,484 B over 612,071 B on emcc 7.0.4, 5,442 B more of wasm and 42 B more of JS, on the same kama (0.9.1113) and engine source (kyoten 0019b68)."
     }
   ]
 }
