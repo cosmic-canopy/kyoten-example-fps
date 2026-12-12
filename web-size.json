@@ -207,6 +207,15 @@
       "js": 21876,
       "code": 621036,
       "why": "With no window a frame is drawn only while it is read, and every frame hands the game its views laid out with nothing drawn (kyoten's rendering.md § Decided, 2026-12-12): @kama/graphics' Renderer::layout (kama-graphics 91aa54b) and the engine drawing's laidOutViews, linked into every game, 1,912 B of wasm, the JS the same. Measured apart, kama 0.9.1126 with @kama/window 98a5f0a (kyoten 66c1dd4, 9ea6ec8) took 502 B off, to 619,124 B."
+    },
+    {
+      "date": "2026-12-12",
+      "kama": "0.9.1126+gbe2d5e8c",
+      "emcc": "7.0.4",
+      "wasm": 598829,
+      "js": 21956,
+      "code": 620785,
+      "why": "kyoten's @kama/gpu and @kama/window from the registry (web-and-native.md § Decided, 2026-12-12): @kama/gpu 0.1.0 (kama-gpu bb43ebb) and @kama/window 0.1.0 (kama-window 713cecf) from the registry, in place of kama-gpu fadc75c and kama-window 98a5f0a by path, since @kama/graphics 0.1.0 names both by version. The store's copies are the checkouts' byte for byte; gpu's 0.1.0 adds a native refusal of a feature its adapter does not list, and on the web a field and its read. Which of the two, the source or the packages read from the store in place of by path, accounts for the bytes was not isolated."
     }
   ]
 }
