@@ -198,6 +198,15 @@
       "js": 21932,
       "code": 619626,
       "why": "The player looks up and down (kyoten's KYR-62; its docs/design/components.md § Decided, 2026-12-07, item 2, the granular form): the head child carries the player's Actions and Head, a component of the game's own holding its pitch, and tilt, a processor beside walk, turns it about its X axis by the look, held at 89° with std::num's clamp. Its generated world gains the head's columns of Actions and Head, the actions handed to the head's family each step, tilt's pass, and Head's record reader. 2,071 B over 617,555 B on emcc 7.0.4, 2,059 B more of wasm and 12 B more of JS, on the same kama (0.9.1113) and engine source (kyoten 485dca2)."
+    },
+    {
+      "date": "2026-12-12",
+      "kama": "0.9.1126+gbe2d5e8c",
+      "emcc": "7.0.4",
+      "wasm": 599160,
+      "js": 21876,
+      "code": 621036,
+      "why": "With no window a frame is drawn only while it is read, and every frame hands the game its views laid out with nothing drawn (kyoten's rendering.md § Decided, 2026-12-12): @kama/graphics' Renderer::layout (kama-graphics 91aa54b) and the engine drawing's laidOutViews, linked into every game, 1,912 B of wasm, the JS the same. Measured apart, kama 0.9.1126 with @kama/window 98a5f0a (kyoten 66c1dd4, 9ea6ec8) took 502 B off, to 619,124 B."
     }
   ]
 }
