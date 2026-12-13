@@ -51,6 +51,19 @@
         "src/player/player.records.json": 2
       },
       "why": "The player looks up and down (kyoten's KYR-62; its docs/design/components.md § Decided, 2026-12-07, item 2, the granular form): the head child carries the player's Actions and Head, a component of the game's own holding its pitch, and tilt, a processor beside walk, turns the head about its X axis by the look, its pitch kept as a number and held at 89° up and down with std::num's clamp. player.kama gains Head and tilt, 16 lines with the import that grew; the records name them on lines they had."
+    },
+    {
+      "date": "2026-12-13",
+      "lines": 71,
+      "files": {
+        "content/fps.records.json": 7,
+        "content/scenes/yard/zone.0.0.records.json": 6,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/player.kama": 53,
+        "src/player/player.records.json": 2
+      },
+      "why": "The player's look written at its root (kyoten's KYR-62, its second part's step 5; its docs/design/components.md § Decided, 2026-12-13, the owner's (A)): Aim on the player's root, its head a Handle written \"head\" in records, and tilt reading the head's place through Current<RelativeTransform> and sending it back whole through Send<RelativeTransform>, in place of Head and tilt on the head itself. player.kama goes from 40 to 53 lines: the import grows by a line, Aim holds the head's handle, and tilt's read, its match and its send are 11 lines where the direct write was one. The records name Aim on the player's own line and drop the head's Actions and Head from its, each line kept. Played by the same cases, natively in debug and release, every frame is the granular form's byte for byte."
     }
   ]
 }

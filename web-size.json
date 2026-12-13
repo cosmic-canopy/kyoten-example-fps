@@ -234,6 +234,15 @@
       "js": 21931,
       "code": 621236,
       "why": "kyoten's engine half of KYR-62's second part, step 4 (kyoten acc28b5; its components.md § Decided, 2026-12-13): the lookup reserves a handle before its row and places it after, a Handle is written as its slot and generation, and kyoten::content gains rootOf, liftPath, targetOf and pick, which the game does not call: 340 B more, 365 B more of wasm and 25 B less of JS. Measured apart on kama 0.9.1136 and emcc 7.0.4, adding each file in turn to kyoten 15082f3's engine, which measures the last entry to the byte: the lookup 285 B more, the wire form nothing, rootOf 412 B less and the lift 467 B more. The game calls neither of the last two, so what each moves, either way, is the optimizer's and brotli's layout, not its own size. kyoten's bump to kama 0.9.1136 (64baa6d) moves nothing, the same sources measuring the same bytes on 0.9.1126, and its tool's half (f7d1fd5) generates the game the same bytes. No source here changed."
+    },
+    {
+      "date": "2026-12-13",
+      "kama": "0.9.1136+g856223c0",
+      "emcc": "7.0.4",
+      "wasm": 603537,
+      "js": 21945,
+      "code": 625482,
+      "why": "The player's look written at its root (kyoten's KYR-62, its second part's step 5; its docs/design/components.md § Decided, 2026-12-13, the owner's (A)): Aim on the player's root holds the head's handle, written as its path in records, and tilt reads the head's place through Current<RelativeTransform> and sends it back through Send<RelativeTransform>, in place of Head and tilt on the head. 4,246 B more, 4,232 of wasm and 14 of JS: the code a Handle field, a live read and a send link into the game, which the granular form links none of, the loader's lift and its reserved handles, the reader of RelativeTransform and its send queue, settled and landed each step; not measured apart. The granular form, fps 116838a, measured its record to the byte the same day."
     }
   ]
 }
