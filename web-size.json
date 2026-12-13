@@ -216,6 +216,15 @@
       "js": 21956,
       "code": 620785,
       "why": "kyoten's @kama/gpu and @kama/window from the registry (web-and-native.md § Decided, 2026-12-12): @kama/gpu 0.1.0 (kama-gpu bb43ebb) and @kama/window 0.1.0 (kama-window 713cecf) from the registry, in place of kama-gpu fadc75c and kama-window 98a5f0a by path, since @kama/graphics 0.1.0 names both by version. The store's copies are the checkouts' byte for byte; gpu's 0.1.0 adds a native refusal of a feature its adapter does not list, and on the web a field and its read. Which of the two, the source or the packages read from the store in place of by path, accounts for the bytes was not isolated."
+    },
+    {
+      "date": "2026-12-12",
+      "kama": "0.9.1126+gbe2d5e8c",
+      "emcc": "7.0.4",
+      "wasm": 598940,
+      "js": 21956,
+      "code": 620896,
+      "why": "kyoten's lookup (kyoten 2f76f0b, KYR-62's second part, step 1; its docs/design/components.md § Decided, 2026-12-12): a handle's slot compared as a uint32 before it is cast to an isize, since on wasm an isize holds no slot from 2^31 on and the cast trapped there, and an assert that the lookup never issues the last slot, the handle that names no entity's: 111 B more of wasm, the JS the same. Measured apart on the same kama and emcc: with engine/src/world/lookup.kama as it was at kyoten a576af7 the game measures the last entry to the byte, so the lookup is the whole of it and Handle's default ctor, none(), moves nothing; undoing the assert alone saves 229 B and the compare alone 483 B, brotli not adding the parts. CI's Linux leg on kyoten cd9892e measured the same bytes as Windows."
     }
   ]
 }
