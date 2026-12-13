@@ -225,6 +225,15 @@
       "js": 21956,
       "code": 620896,
       "why": "kyoten's lookup (kyoten 2f76f0b, KYR-62's second part, step 1; its docs/design/components.md § Decided, 2026-12-12): a handle's slot compared as a uint32 before it is cast to an isize, since on wasm an isize holds no slot from 2^31 on and the cast trapped there, and an assert that the lookup never issues the last slot, the handle that names no entity's: 111 B more of wasm, the JS the same. Measured apart on the same kama and emcc: with engine/src/world/lookup.kama as it was at kyoten a576af7 the game measures the last entry to the byte, so the lookup is the whole of it and Handle's default ctor, none(), moves nothing; undoing the assert alone saves 229 B and the compare alone 483 B, brotli not adding the parts. CI's Linux leg on kyoten cd9892e measured the same bytes as Windows."
+    },
+    {
+      "date": "2026-12-13",
+      "kama": "0.9.1136+g856223c0",
+      "emcc": "7.0.4",
+      "wasm": 599305,
+      "js": 21931,
+      "code": 621236,
+      "why": "kyoten's engine half of KYR-62's second part, step 4 (kyoten acc28b5; its components.md § Decided, 2026-12-13): the lookup reserves a handle before its row and places it after, a Handle is written as its slot and generation, and kyoten::content gains rootOf, liftPath, targetOf and pick, which the game does not call: 340 B more, 365 B more of wasm and 25 B less of JS. Measured apart on kama 0.9.1136 and emcc 7.0.4, adding each file in turn to kyoten 15082f3's engine, which measures the last entry to the byte: the lookup 285 B more, the wire form nothing, rootOf 412 B less and the lift 467 B more. The game calls neither of the last two, so what each moves, either way, is the optimizer's and brotli's layout, not its own size. kyoten's bump to kama 0.9.1136 (64baa6d) moves nothing, the same sources measuring the same bytes on 0.9.1126, and its tool's half (f7d1fd5) generates the game the same bytes. No source here changed."
     }
   ]
 }
