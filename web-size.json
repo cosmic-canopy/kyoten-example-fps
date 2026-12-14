@@ -288,6 +288,15 @@
       "js": 21863,
       "code": 626839,
       "why": "kyoten's KYR-82 on Jolt, @kama/jolt 0.1.1's JOLT-13 (its first part, kama-jolt 937859a, the override standing in until it is published) and Jolt's adapter on it (kyoten's docs/design/physics.md § Decided, 2026-12-14, its entry on Jolt): 231 B more, all of it wasm, the JS byte for byte the same. The game holds no Body and sends no Push or SetVelocity, so it runs none of the new code; what grows is Jolt's adapter's addMoving, moveKinematic, placeBody, pushBody and setVelocity, Jolt's calls where each refused or panicked, linked into every game on Jolt. Measured on the Windows box"
+    },
+    {
+      "date": "2026-12-14",
+      "kama": "0.9.1152+g7f9c5a4b",
+      "emcc": "7.0.4",
+      "wasm": 604958,
+      "js": 21863,
+      "code": 626821,
+      "why": "kyoten's KYR-82 part 3 and question 28, a relative child's place current wherever it is read (kyoten's docs/design/physics.md § Decided, 2026-12-14, its entry on part 3): 18 B less, all of it wasm, the JS byte for byte the same. fps's head is its one relative child, read live by tilt before anything writes a transform in the step, and fps holds no body, so no pass precedes a processor. What changes is the step's end pass, which now takes the set of chains it composes, its one family's block guarded, and hands placeChild its root's cut count, which RelativeTransform keeps beside its place; the loader hands 0. Measured twice on the Windows box, the same bytes"
     }
   ]
 }
