@@ -252,6 +252,15 @@
       "js": 21946,
       "code": 625545,
       "why": "kyoten's KYR-82, its first part, bodies that move (its docs/design/physics.md § Decided, 2026-12-13, its built entry): Physics<B> keeps each moving body beside its static ones, Collider's gain hook skipping a row whose Body made its body and its lose hook removing either, linked in through the walls' colliders. The game holds no Body, so moveBodies and readBodies are not scheduled. 63 B more, 62 of wasm and 1 of JS; not measured apart. The hello cube holds no collider and holds its record to the byte."
+    },
+    {
+      "date": "2026-12-14",
+      "kama": "0.9.1136+g856223c0",
+      "emcc": "7.0.4",
+      "wasm": 604888,
+      "js": 21925,
+      "code": 626813,
+      "why": "kyoten's @kama/graphics 0.1.1 (kama-graphics 94a8f43) to 0.2.0 (ef0c73e), GFX-2's first part so far (kyoten's rendering.md § Decided, 2026-12-13; web-and-native.md § Decided, 2026-12-13, the owner's \"0.2.0 now\"): 1,268 B more (wasm 1,289 B more, JS 21 B less), both builds measured on the Linux box, the old at exactly its record's 625,545 B. The engine draws a BoxGeometry, which step 1a builds through BufferGeometry on a program's own attributes and step 1c's first half typed, so the draw path reads each value through getComponent and each index through indexAt's match over their types; the same steps moved @kama/graphics' own cube by 689 B and 727 B. Step 2 writes each attribute's bytes in its own WebGPU format, which takes the conversion out."
     }
   ]
 }
