@@ -270,6 +270,15 @@
       "js": 21925,
       "code": 626206,
       "why": "kyoten's kama pin 0.9.1136 -> 0.9.1152 (7f9c5a4b), the bump past KY-84: the game's source, kyoten's engine and the packages unchanged (@kama/graphics 0.2.0, ef0c73e), 607 B less, all of it wasm, the JS byte for byte the same; the compiler's own change across 0.9.1137 to 0.9.1152, not bisected. Measured on the Windows box"
+    },
+    {
+      "date": "2026-12-14",
+      "kama": "0.9.1152+g7f9c5a4b",
+      "emcc": "7.0.4",
+      "wasm": 604745,
+      "js": 21863,
+      "code": 626608,
+      "why": "kyoten's KYR-82, its second part, pushes and a velocity set outright (its docs/design/physics.md and components.md § Decided, 2026-12-14, their built entries): 402 B more, wasm 464 B more and JS 62 B less. The game holds no Body and sends no Push, so it calls none of the new code; what it builds is the send queue's First, which now keeps the run's first lost send for a debug build's line, and the generated landing of RelativeTransform, which takes it and prints it in a debug build alone. The parts, each measured apart on the Windows box, do not add up: the queue's keeping 149 B, Jolt's adapter's two new members 140 B though their text is not in the wasm, Physics<B>'s push code 275 B though nothing calls it, and the generated landing's lines 162 B less. So the change moves how the release build is optimized and compressed, not code the game runs. Measured twice, the same bytes."
     }
   ]
 }
