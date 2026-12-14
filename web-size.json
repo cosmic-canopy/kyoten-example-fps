@@ -243,6 +243,15 @@
       "js": 21945,
       "code": 625482,
       "why": "The player's look written at its root (kyoten's KYR-62, its second part's step 5; its docs/design/components.md § Decided, 2026-12-13, the owner's (A)): Aim on the player's root holds the head's handle, written as its path in records, and tilt reads the head's place through Current<RelativeTransform> and sends it back through Send<RelativeTransform>, in place of Head and tilt on the head. 4,246 B more, 4,232 of wasm and 14 of JS: the code a Handle field, a live read and a send link into the game, which the granular form links none of, the loader's lift and its reserved handles, the reader of RelativeTransform and its send queue, settled and landed each step; not measured apart. The granular form, fps 116838a, measured its record to the byte the same day."
+    },
+    {
+      "date": "2026-12-13",
+      "kama": "0.9.1136+g856223c0",
+      "emcc": "7.0.4",
+      "wasm": 603599,
+      "js": 21946,
+      "code": 625545,
+      "why": "kyoten's KYR-82, its first part, bodies that move (its docs/design/physics.md § Decided, 2026-12-13, its built entry): Physics<B> keeps each moving body beside its static ones, Collider's gain hook skipping a row whose Body made its body and its lose hook removing either, linked in through the walls' colliders. The game holds no Body, so moveBodies and readBodies are not scheduled. 63 B more, 62 of wasm and 1 of JS; not measured apart. The hello cube holds no collider and holds its record to the byte."
     }
   ]
 }
