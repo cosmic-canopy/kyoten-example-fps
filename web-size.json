@@ -297,6 +297,15 @@
       "js": 21863,
       "code": 626821,
       "why": "kyoten's KYR-82 part 3 and question 28, a relative child's place current wherever it is read (kyoten's docs/design/physics.md § Decided, 2026-12-14, its entry on part 3): 18 B less, all of it wasm, the JS byte for byte the same. fps's head is its one relative child, read live by tilt before anything writes a transform in the step, and fps holds no body, so no pass precedes a processor. What changes is the step's end pass, which now takes the set of chains it composes, its one family's block guarded, and hands placeChild its root's cut count, which RelativeTransform keeps beside its place; the loader hands 0. Measured twice on the Windows box, the same bytes"
+    },
+    {
+      "date": "2026-12-14",
+      "kama": "0.9.1152+g7f9c5a4b",
+      "emcc": "7.0.4",
+      "wasm": 610602,
+      "js": 21934,
+      "code": 632536,
+      "why": "kyoten's KR-531 ports, the first of its bump to kama 0.9.1165 (kyoten's eighty-fourth session): kyoten's engine moves to @kama/graphics 34d6580 and @kama/gpu 6f51118, which take in the Linux box's GFX-2 work since ef0c73e (names, glTF's scenes, a material's side and state, vertex colours, flat shading, strips and fans, and the node compiler's walk) and port it, the engine with them, to kama 0.9.1156's deep const. 5,715 B more: the wasm 5,644 B more, the JS 71 B more. Measured apart on 0.9.1152 with the ports taken out (graphics 81179f3, gpu e758573, kyoten's engine as its 8e51ef8): 632,146 B, so GFX-2's work adds 5,325 B, the JS's 71 B with it, and the ports 390 B, code the game runs the same: the engine's draw state and screen, graphics' renderViews by ref and getObjectByName's search. Measured on the Windows box"
     }
   ]
 }
