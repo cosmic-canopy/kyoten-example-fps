@@ -306,6 +306,15 @@
       "js": 21934,
       "code": 632536,
       "why": "kyoten's KR-531 ports, the first of its bump to kama 0.9.1165 (kyoten's eighty-fourth session): kyoten's engine moves to @kama/graphics 34d6580 and @kama/gpu 6f51118, which take in the Linux box's GFX-2 work since ef0c73e (names, glTF's scenes, a material's side and state, vertex colours, flat shading, strips and fans, and the node compiler's walk) and port it, the engine with them, to kama 0.9.1156's deep const. 5,715 B more: the wasm 5,644 B more, the JS 71 B more. Measured apart on 0.9.1152 with the ports taken out (graphics 81179f3, gpu e758573, kyoten's engine as its 8e51ef8): 632,146 B, so GFX-2's work adds 5,325 B, the JS's 71 B with it, and the ports 390 B, code the game runs the same: the engine's draw state and screen, graphics' renderViews by ref and getObjectByName's search. Measured on the Windows box"
+    },
+    {
+      "date": "2026-12-14",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 610524,
+      "js": 21879,
+      "code": 632403,
+      "why": "kyoten's kama pin 0.9.1152 -> 0.9.1165 (ab82a732), the bump past KY-85 and KY-86 (kyoten's eighty-fourth session): the game's source, kyoten's engine and its packages unchanged (@kama/graphics 34d6580, @kama/gpu 6f51118, as the last entry), 133 B less: the wasm 78 B less and the JS 55 B less; the compiler's own change across 0.9.1153 to 0.9.1165, not bisected. Measured on the Windows box"
     }
   ]
 }
