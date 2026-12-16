@@ -324,6 +324,15 @@
       "js": 21900,
       "code": 642280,
       "why": "@kama/graphics 309f90a -> 91f5709 in kyoten's .siblings (kyoten's eighty-fifth session), the Linux box's work on the WGSL compiler since 34d6580, the last entry's, whose 309f90a moved only its cube's record: a program's own node of a kind that takes arguments refused in words (fea8287), a graph of any depth freed from a to-do list (93aacf0), a compile's time growing with its graph's size, not its square (a2f5a9c), the compiler's walks keeping their own stack (7a44954), a value read once written as a let past 32 levels (ffb13df), and a module a browser would refuse for its nesting refused, its line named (c2073ef, 91f5709). 9,877 B more: the wasm 9,856 B more and the JS 21 B more. @kama/graphics' own cube records the same commits at 9,817 B more on kama 0.9.1126, the node compiler being linked into every program that draws, as the hello cube's 10,095 B on the same commits. Measured on the Windows box"
+    },
+    {
+      "date": "2026-12-16",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 623239,
+      "js": 21884,
+      "code": 645123,
+      "why": "@kama/jolt 5047227 -> 6ca3ed9 in kyoten's .siblings (its eighty-fifth session): JOLT-13's object layers by group and mask (e6cccb1) and the fix of broad-phase trees to 1 to 254 (f0346f4). Every Jolt system's layers now live in the seam's own table, three C++ objects Jolt reads in place of joltc's table filters, and kama's side keeps each layer's sets in a Map keyed by BitSet equality and hashing, with a list of layers for each group; Jolt's adapter's Layers.movingAndStatic() is registered through it. 2,843 B more: the wasm 2,859 B more and the JS 16 B less. The game runs the same: its player and its yard's bodies in Jolt's moving and static layers, as before"
     }
   ]
 }
