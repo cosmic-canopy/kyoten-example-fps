@@ -342,6 +342,15 @@
       "js": 21884,
       "code": 645397,
       "why": "kyoten 7bc4656, the renames of physics.md § Decided, 2026-12-16, question 34 (its eighty-sixth session), with this game's a80b8bc: no code the game runs changed. The generated loader's words for a refused hook read \"add hook\" where they read \"gain hook\", twice, each a byte shorter, so every string after them in the data segment sits 2 B lower, the padding at its end 2 B longer, and each address of one in the code moves: 10,162 bytes differ, the wasm the same 2,801,019 B before brotli and 274 B more after it, the JS unchanged. Measured at kyoten 095677d, the value hook after it, which adds no byte."
+    },
+    {
+      "date": "2026-12-16",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 626567,
+      "js": 21953,
+      "code": 648520,
+      "why": "kyoten de0d259 and bdeece2, KYR-82's part 4, collision layers (physics.md § Decided, 2026-12-16, questions 30 to 33; its eighty-sixth session). de0d259, its engine half, 2,878 B (wasm 2,865 B, JS 13 B): every physics world holds its game's layer table, `Default` alone for this game, which names no layer, and the layers each entity's bodies are in, and hands a body's set to its backend as it is made; each collider and character holds a `CollisionLayers`. bdeece2, Jolt's adapter on layer sets, 245 B (wasm 189 B, JS 56 B): each body's object layer is @kama/jolt's `objectLayerFor`'s for its set and tree, where it was one of two fixed layers, and a body or character moves to another set by Jolt's `SetObjectLayer`."
     }
   ]
 }
