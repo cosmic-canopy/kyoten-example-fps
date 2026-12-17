@@ -333,6 +333,15 @@
       "js": 21884,
       "code": 645123,
       "why": "@kama/jolt 5047227 -> 6ca3ed9 in kyoten's .siblings (its eighty-fifth session): JOLT-13's object layers by group and mask (e6cccb1) and the fix of broad-phase trees to 1 to 254 (f0346f4). Every Jolt system's layers now live in the seam's own table, three C++ objects Jolt reads in place of joltc's table filters, and kama's side keeps each layer's sets in a Map keyed by BitSet equality and hashing, with a list of layers for each group; Jolt's adapter's Layers.movingAndStatic() is registered through it. 2,843 B more: the wasm 2,859 B more and the JS 16 B less. The game runs the same: its player and its yard's bodies in Jolt's moving and static layers, as before"
+    },
+    {
+      "date": "2026-12-16",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 623513,
+      "js": 21884,
+      "code": 645397,
+      "why": "kyoten 7bc4656, the renames of physics.md § Decided, 2026-12-16, question 34 (its eighty-sixth session), with this game's a80b8bc: no code the game runs changed. The generated loader's words for a refused hook read \"add hook\" where they read \"gain hook\", twice, each a byte shorter, so every string after them in the data segment sits 2 B lower, the padding at its end 2 B longer, and each address of one in the code moves: 10,162 bytes differ, the wasm the same 2,801,019 B before brotli and 274 B more after it, the JS unchanged. Measured at kyoten 095677d, the value hook after it, which adds no byte."
     }
   ]
 }
