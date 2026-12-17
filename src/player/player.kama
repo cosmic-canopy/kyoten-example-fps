@@ -1,7 +1,7 @@
 import { std::math::F32Vec3, std::math::F32Quat, std::num::clamp, kyoten::frame::Handle, kyoten::frame::Time,
-         kyoten::world::WorldTransform, kyoten::world::RelativeTransform, kyoten::world::Current, kyoten::world::Send,
+         kyoten::world::WorldTransform, kyoten::world::RelativeTransform, kyoten::world::CurrentValue,
          kyoten::physics::CharacterMotion, kyoten::physics::CharacterGround, kyoten::physics::GroundState,
-         fps::generated::Actions };
+         kyoten::world::SendValue, fps::generated::Actions };
 export { Walker, walk, Aim, tilt };
 
 // How the player walks, the game's own: metres a second, the fall's metres a second squared, and the radians its body
@@ -42,8 +42,8 @@ type value Aim {
 // Each step: look tilts the head about its own X axis, up for up, its pitch kept as a number and held within its
 // limit. The root reads the head's place, makes its rotation from the pitch, never read back, and sends the place
 // back whole, so the head keeps its height.
-fn void tilt(ref Aim aim, const ref Actions input, const ref Current<RelativeTransform> places,
-             ref Send<RelativeTransform> moves) {
+fn void tilt(ref Aim aim, const ref Actions input, const ref CurrentValue<RelativeTransform> places,
+             ref SendValue<RelativeTransform> moves) {
     aim.pitch = clamp(x: aim.pitch + input.look.y * aim.turn, lo: 0.0 - aim.limit, hi: aim.limit);
     match (places.get(of: aim.head)) {
         case Here(value: place): {
