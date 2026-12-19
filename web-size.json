@@ -360,6 +360,15 @@
       "js": 21910,
       "code": 651819,
       "why": "kyoten fbefea3 to 9a34df3, KYR-82's part 4 on questions 35 and 36, one collision layer a body and the collision matrix (physics.md § Decided, 2026-12-17; its eighty-seventh session). The generated loader makes the game's collision matrix, `Default` alone for this game, and hands it to the physics world as it is made; each prefab and placement function of a family holding `CollisionLayer`, the player's, its head's and the blocks', lifts the collision layer's name from its records with kyoten::content's `liftName` and resolves it against the matrix. The engine's rework drops the per-body layer sets, their numbering in content order, and their equality and hash."
+    },
+    {
+      "date": "2026-12-18",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 633248,
+      "js": 21874,
+      "code": 655122,
+      "why": "kyoten c668409, KYR-82's part 5 on questions 37 and 38, several shapes on one body (physics.md's Decided, 2026-12-18; its eighty-eighth session). Every collider's row of the generated loader takes its `ShapeOf`, which `Collider` now requires, none for this game, whose colliders are each a static body; the physics world gives a body that moves its shapes one at a time and keeps each; and Jolt's adapter makes such a body on Jolt's empty shape, made again as a mutable compound at each change and as a static compound before the next step."
     }
   ]
 }
