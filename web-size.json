@@ -369,6 +369,15 @@
       "js": 21874,
       "code": 655122,
       "why": "kyoten c668409, KYR-82's part 5 on questions 37 and 38, several shapes on one body (physics.md's Decided, 2026-12-18; its eighty-eighth session). Every collider's row of the generated loader takes its `ShapeOf`, which `Collider` now requires, none for this game, whose colliders are each a static body; the physics world gives a body that moves its shapes one at a time and keeps each; and Jolt's adapter makes such a body on Jolt's empty shape, made again as a mutable compound at each change and as a static compound before the next step."
+    },
+    {
+      "date": "2026-12-18",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 633777,
+      "js": 21874,
+      "code": 655651,
+      "why": "@kama/graphics 91f5709 -> 123ebe8 and @kama/jolt dcf920b -> 8722f78 in kyoten's .siblings (the eighty-ninth session). No code came or went: built on each move alone, @kama/jolt's, JOLT-3's convex hull and triangle mesh, moves nothing, and on @kama/graphics' the wasm is 2,838,808 B either side and the JS the same to the byte, but 1,632 of the wasm's bytes differ, from its code's offset 44,044 to its data's end, its code's order moved as the library's two printers of a misuse became one in a module of its own (87e97f2) and its glTF loader, which no game reaches yet, joined it. Brotli packs that order 529 B worse; the hello cube's falls 316 B on the same move."
     }
   ]
 }
