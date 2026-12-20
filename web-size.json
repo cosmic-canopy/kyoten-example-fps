@@ -387,6 +387,15 @@
       "js": 21874,
       "code": 655704,
       "why": "kyoten's content tier's asset half (KYR-10 part 1, the ninety-first session): the source contract renamed `ContentSource`, `FolderSource.heldAs`, `liftAsset`, and the asset manifest and table in a new `assets.kama`, which fps does not call yet: its records name no file. Measured on the Windows box against kyoten's HEAD the same day, 633,717 B of wasm, 60 B under this record's: 633,830 B, 113 B more, as the hello cube's 247 B, bisected there to `lay.kama`'s `withNone` made `withMember`, shared by `liftPath` and `liftAsset`, whose code layout brotli packs differently. `heldAs` was first in the contract, where every game linked it through `FolderSource`'s vtable, 357 B more; it is the build's question alone, so it is `FolderSource`'s. The JS the same to the byte."
+    },
+    {
+      "date": "2026-12-19",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 633402,
+      "js": 21874,
+      "code": 655276,
+      "why": "kyoten's loader asset half (KYR-10 part 1, the ninety-first session): the platform names each content source's asset manifest, `assetManifest`, and the content tier's `readManifest` reads one, which fps does not call: its records name no file, so its generated code is the same to the byte. 655,704 B to 655,276 B, 428 B less in the wasm, code layout under brotli; the JS the same to the byte."
     }
   ]
 }
