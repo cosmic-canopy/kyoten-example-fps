@@ -378,6 +378,15 @@
       "js": 21874,
       "code": 655651,
       "why": "@kama/graphics 91f5709 -> 123ebe8 and @kama/jolt dcf920b -> 8722f78 in kyoten's .siblings (the eighty-ninth session). No code came or went: built on each move alone, @kama/jolt's, JOLT-3's convex hull and triangle mesh, moves nothing, and on @kama/graphics' the wasm is 2,838,808 B either side and the JS the same to the byte, but 1,632 of the wasm's bytes differ, from its code's offset 44,044 to its data's end, its code's order moved as the library's two printers of a misuse became one in a module of its own (87e97f2) and its glTF loader, which no game reaches yet, joined it. Brotli packs that order 529 B worse; the hello cube's falls 316 B on the same move."
+    },
+    {
+      "date": "2026-12-19",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 633830,
+      "js": 21874,
+      "code": 655704,
+      "why": "kyoten's content tier's asset half (KYR-10 part 1, the ninety-first session): the source contract renamed `ContentSource`, `FolderSource.heldAs`, `liftAsset`, and the asset manifest and table in a new `assets.kama`, which fps does not call yet: its records name no file. Measured on the Windows box against kyoten's HEAD the same day, 633,717 B of wasm, 60 B under this record's: 633,830 B, 113 B more, as the hello cube's 247 B, bisected there to `lay.kama`'s `withNone` made `withMember`, shared by `liftPath` and `liftAsset`, whose code layout brotli packs differently. `heldAs` was first in the contract, where every game linked it through `FolderSource`'s vtable, 357 B more; it is the build's question alone, so it is `FolderSource`'s. The JS the same to the byte."
     }
   ]
 }
