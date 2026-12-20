@@ -405,6 +405,15 @@
       "js": 21951,
       "code": 655687,
       "why": "The native loader thread's first half (KYR-10 part 1, step 2, the ninety-second session): each content source hands the platform a reader of its own, `ContentSource.reader()`, the folder source's reading its folder through `std::fs::readFile`, both linked into every game through `FolderSource`'s vtable, though fps's records name no file and nothing calls them yet. A reader is how any source, a mod's too, hands over its files at run time, so it is the contract's (content-delivery-tool.md § Decided, 2026-12-20, question 22). The loader thread is native-only, behind its target gate, and nothing links the web's loader yet. 655,276 B to 655,687 B: 334 B more in the wasm; the JS differs only in where the wasm's static data ends, 127,837 to 127,901, 77 B more after brotli."
+    },
+    {
+      "date": "2026-12-20",
+      "kama": "0.9.1165+gab82a732",
+      "emcc": "7.0.4",
+      "wasm": 634862,
+      "js": 21864,
+      "code": 656726,
+      "why": "The native loader thread's second half (KYR-10 part 1, step 2, the ninety-second session): the open platform holds a `FileLoader` and forwards `readThrough`, `ask` and `arrivals` to it, the web's refusing each ask until step 3; `Play` takes the arrivals before each frame and holds the first step while the world waits; and every generated world answers `arrived` and `waiting`, fps' taking no file and never waiting, since its records name none. 655,687 B to 656,726 B: 1,126 B more in the wasm; the JS differs only in where the wasm's static data ends, 127,901 to 127,997, 87 B less after brotli."
     }
   ]
 }
