@@ -414,6 +414,15 @@
       "js": 21864,
       "code": 656726,
       "why": "The native loader thread's second half (KYR-10 part 1, step 2, the ninety-second session): the open platform holds a `FileLoader` and forwards `readThrough`, `ask` and `arrivals` to it, the web's refusing each ask until step 3; `Play` takes the arrivals before each frame and holds the first step while the world waits; and every generated world answers `arrived` and `waiting`, fps' taking no file and never waiting, since its records name none. 655,687 B to 656,726 B: 1,126 B more in the wasm; the JS differs only in where the wasm's static data ends, 127,901 to 127,997, 87 B less after brotli."
+    },
+    {
+      "date": "2026-12-20",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 625943,
+      "js": 21908,
+      "code": 647851,
+      "why": "kama 0.9.1165 to 0.9.1232 (94f35abb), kyoten's bump of the ninety-third session, at the owner's word: 656,726 B to 647,851 B, 8,919 B less in the wasm and 44 B more in the JS, whose wasm's static data ends at 129,101, from 127,997; nothing else changed. Among the range's changes to what a release emits: an assertion builds its message only when it fails (0.9.1190), CRC-32 runs over tables made per isolate (0.9.1184), and a wasm program's fallible allocation answers instead of ending it (0.9.1219); not measured one by one."
     }
   ]
 }
