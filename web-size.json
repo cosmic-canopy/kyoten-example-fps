@@ -423,6 +423,15 @@
       "js": 21908,
       "code": 647851,
       "why": "kama 0.9.1165 to 0.9.1232 (94f35abb), kyoten's bump of the ninety-third session, at the owner's word: 656,726 B to 647,851 B, 8,919 B less in the wasm and 44 B more in the JS, whose wasm's static data ends at 129,101, from 127,997; nothing else changed. Among the range's changes to what a release emits: an assertion builds its message only when it fails (0.9.1190), CRC-32 runs over tables made per isolate (0.9.1184), and a wasm program's fallible allocation answers instead of ending it (0.9.1219); not measured one by one."
+    },
+    {
+      "date": "2026-12-21",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 629541,
+      "js": 22081,
+      "code": 651622,
+      "why": "kyoten's KYR-10 part 1 step 3, the web's fetch (the ninety-fourth session): 647,851 B to 651,622 B, 3,598 B more in the wasm and 173 B more in the JS. The asset host wired, an app record's assetHost and the run's options read before the load, and the web's loader on the page's fetch, whose arrivals every game ticks, so kama's SHA-256 links into a game that names no file, as fps names none; fps preloads no manifest, since it names no file"
     }
   ]
 }
