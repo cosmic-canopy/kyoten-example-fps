@@ -441,6 +441,15 @@
       "js": 22294,
       "code": 653172,
       "why": "kyoten's KYR-10 part 1 step 4, the web's retries (the ninety-fifth session): 651,622 B to 653,172 B, 1,337 B more in the wasm and 213 B more in the JS. A fetch the network refused, cut short, or answered 408, 429 or 5xx is tried again, 4 tries 1 s apart by the engine's app.assetRetry, read before the load, and the page hands each refusal's status; the web's FetchLoader, whose arrivals every game ticks, links the retries into fps though it names no file. The engine's frame-tier Loading, committed before them, adds nothing, measured at its commit to the byte: no game uses it yet"
+    },
+    {
+      "date": "2026-12-22",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 646106,
+      "js": 22320,
+      "code": 668426,
+      "why": "kyoten's KYR-10 part 1 step 4, the take-back and then the loop with the tool's start split (the ninety-sixth session): 653,172 B to 668,426 B, 15,228 B more in the wasm and 26 B more in the JS. The take-back, a tree a gain hook refuses taken back out, runs fps' physics remove hooks for the first time, with the world taking a row off its table: 8,605 B, measured at its commit to the byte. Then every game links the world's Loading, fed as each file's bytes arrive, the trees laid at load and kept until their files are in, and Output run while the first step waits: 6,649 B more"
     }
   ]
 }
