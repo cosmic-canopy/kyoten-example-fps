@@ -459,6 +459,15 @@
       "js": 22320,
       "code": 668690,
       "why": "kyoten's KYR-10 part 2, question 38 (the ninety-eighth session): 668,426 B to 668,690 B, 264 B more in the wasm and the JS unchanged. An Entity tree refused at load fails alone and the run goes on: startWorld keeps the trees' refusals apart from the load's, and the world keeps what those it failed alone said, handed back first from appear(), so the loop says each once as it says one refused between frames. Every game links the world's unsaid lines and LoadRefusals.addAll; measured at kyoten's commit before it to the byte"
+    },
+    {
+      "date": "2026-12-22",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 646726,
+      "js": 22320,
+      "code": 669046,
+      "why": "kyoten's KYR-10 part 2, questions 39 and 40 (the ninety-eighth session): 668,690 B to 669,046 B, 356 B more in the wasm and the JS unchanged. Each read is handed a list for what it reads past, and the loop's takeArrivals hands each file that arrives a list of its own and says each line with the file's path; every game links that, though fps names no file; measured at kyoten's commit before it to the byte"
     }
   ]
 }
