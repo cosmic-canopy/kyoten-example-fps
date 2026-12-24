@@ -4,12 +4,15 @@ A first-person shooter built on [kyoten](https://kyotenengine.com), and a starti
 engine manager offers each example as a project you can download and build on. It consumes the engine the way any
 game would, so the engine is exercised from the outside and never shaped around one game.
 
-**Status: the player walks.** You stand in a yard, a green floor with a blue crate ahead, and walk it in first person:
+**Status: the player walks a yard of modelled props.** You stand in a yard, a green floor with a blue crate ahead,
+walled in concrete, wooden crates stacked to one side and red drums to the other, and walk it in first person:
 W, A, S and D or a pad's left stick move you, the mouse or the right stick turns you and looks up and down, and Space or
 a pad's South jumps. The crate stops you, and so does the ground. Physics is kyoten's, with Jolt behind it, which the
 game names in one record and never imports. The same code runs natively and in the browser. The camera rides the
 player's head, a child of its entity 1.6 m above its feet: the body turns, and the head tilts, short of straight up and
-down. The level from a glTF file is next (`docs/design/examples.md` in the kyoten repository). The hello cube this
+down. The props are the yard's kit, one glTF file modelled by the game's own Blender script, each piece a mesh a record
+places by name; each collides as a box placed beside it until kyoten builds colliders from meshes. The level from a
+glTF file is next (`docs/design/examples.md` in the kyoten repository). The hello cube this
 repository started as lives in kyoten now, `templates/hello-cube`.
 
 ## What the game writes
@@ -20,8 +23,11 @@ repository started as lives in kyoten now, `templates/hello-cube`.
 | `src/fps.records.json` | the game's physics backend: `kyoten::physics::Physics` is `physics_jolt::Jolt` |
 | `src/player/player.kama` | `Walker`, a component: how fast the player walks, jumps, falls and turns. `walk`, a processor: each step the look turns the body, and the character is asked for its velocity, move along the way the body faces, the fall carried from the physics module's answer, and a jump from the ground. `Head`, a component: how far the head tilts for each unit of look, how far up and down it may, and its pitch. `tilt`, a processor: each step the look tilts the head, its pitch held within its limit |
 | `src/player/player.records.json` | `walk` and `tilt` run in the Update phase; `move` and `look` are two-axis actions, `look` a delta, and `jump` a digital one |
-| `content/fps.records.json` | the app's title and what every world starts with, the engine's sun; the `block` prefab, a box that is drawn and collides; the `player` prefab, a character driven by player 1, the cursor locked, and its child `head`, 1.6 m up, which carries the camera and tilts, driven by player 1 too; and the three actions' bindings |
-| `content/scenes/yard/zone.0.0.records.json` | the yard's one zone: the floor and the crate, each a `block` sized and coloured where it is placed, and the player a metre up |
+| `content/fps.records.json` | the app's title and what every world starts with, the engine's sun; the `block` prefab, a box that is drawn and collides; the `solid` prefab, a box that collides and is not drawn; the kit's prefabs, `crate`, `barrel`, `wall`, `pillar` and `barrier`, each a mesh of `models/yard_kit.glb` by name; the `player` prefab, a character driven by player 1, the cursor locked, and its child `head`, 1.6 m up, which carries the camera and tilts, driven by player 1 too; and the three actions' bindings |
+| `content/scenes/yard/zone.0.0.records.json` | the yard's one zone: the floor and the crate, each a `block` sized and coloured where it is placed, the player a metre up, and the kit's pieces, each with a `solid` beside it, sized to the piece's box in `art/scripts/yard_kit.py` |
+| `content/models/yard_kit.glb` | the yard's kit, written by `art/scripts/yard_kit.py`: seven pieces, each a named mesh, coloured by material factors alone |
+| `art/scripts/yard_kit.py` | the kit's Blender script, run headless, deterministic: `blender -b --factory-startup -P art/scripts/yard_kit.py`. The gate needs no Blender, since the file it writes is committed |
+| `art/PROVENANCE.md` | each asset's source, license, what made it, and whether AI generation was involved |
 
 `lines.json` and `web-size.json` are the two records: the count of the game's own lines and the web code's size it
 last had, and why. kyoten's gate holds the game to both, and plays it by script: `--input` hands a run a keyboard, a

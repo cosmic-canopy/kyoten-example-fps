@@ -4,7 +4,7 @@
   "license": "MIT OR Apache-2.0",
   "kind": "executable",
   "entry": "src/app.kama",
-  "preloadFiles": ["content@/fps/content"],
+  "preloadFiles": ["content@/fps/content", "out/kyoten/assets@/kyoten/assets"],
   "debug": { "optimize": ["@kama/jolt"] },
   "dependencies": {
     "kyoten": { "path": "../../../engine" },

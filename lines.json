@@ -64,6 +64,19 @@
         "src/player/player.records.json": 2
       },
       "why": "The player's look written at its root (kyoten's KYR-62, its second part's step 5; its docs/design/components.md § Decided, 2026-12-13, the owner's (A)): Aim on the player's root, its head a Handle written \"head\" in records, and tilt reading the head's place through Current<RelativeTransform> and sending it back whole through Send<RelativeTransform>, in place of Head and tilt on the head itself. player.kama goes from 40 to 53 lines: the import grows by a line, Aim holds the head's handle, and tilt's read, its match and its send are 11 lines where the direct write was one. The records name Aim on the player's own line and drop the head's Actions and Head from its, each line kept. Played by the same cases, natively in debug and release, every frame is the granular form's byte for byte."
+    },
+    {
+      "date": "2026-12-24",
+      "lines": 149,
+      "files": {
+        "content/fps.records.json": 13,
+        "content/scenes/yard/zone.0.0.records.json": 78,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/player.kama": 53,
+        "src/player/player.records.json": 2
+      },
+      "why": "The yard's kit (kyoten's content-delivery-tool.md § Decided, 2026-12-24, question 45, and KYR-10 part 2's c4, the platform drawing a model's meshes): fps.records.json's six prefabs, the kit's crate, barrel, wall, pillar and barrier, each a mesh of models/yard_kit.glb by name, and solid, a box that collides and is not drawn; and the yard's 72 placements, 36 pieces, each with a solid beside it sized to the piece's box, since a collider is a unit box scaled by its entity and the tool refuses a static collider on a child under a chain a processor may move. Walls stand along the yard's edges and pillars at its corners, and crates, drums and barriers off the player's scripted walks; a placement a line, so the count is the yard's size. Each solid goes when kyoten builds colliders from meshes (KYR-10 part 3)."
     }
   ]
 }
