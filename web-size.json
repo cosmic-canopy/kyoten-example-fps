@@ -477,6 +477,33 @@
       "js": 22351,
       "code": 681925,
       "why": "kyoten's bump to @kama/graphics 6c396ed from 123ebe8 (its hundredth session): kama-graphics' GFX-2 second part, its texture path, a MeshStandardMaterial's map with its mip levels made on the GPU, 16-bit images and a source letting its image go once uploaded, then its roughness, metalness and emissive maps, and Material's settings a plain fn until kama's KR-532. Every game draws through MeshStandardMaterial, so it links the texture path though it draws no texture: 12,848 B more in the wasm and 31 B more in the JS, measured at kyoten's commit before it on 123ebe8 to the byte; the lock takes @kama/image 0.1.1, which @kama/graphics names."
+    },
+    {
+      "date": "2026-12-24",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 665390,
+      "js": 22263,
+      "code": 687653,
+      "why": "kyoten's KYR-10 part 2's c3 (its hundredth session): Mesh's model form, its source written whole (its content-delivery-tool.md § Decided, questions 41 to 43), which every game links: the source's lift and its refusals, Mesh's MeshSource, DrawnMesh's optional material and the unlit missing magenta; the block's \"Material\": {} on the line it had. 5,816 B more in the wasm and 88 B less in the JS, measured at kyoten's bump before it to the byte."
+    },
+    {
+      "date": "2026-12-24",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 669189,
+      "js": 22297,
+      "code": 691486,
+      "why": "kyoten's KYR-10 part 2's c4 (its hundredth session): the platform draws a model's meshes, each model carried in the render list once, on arrival (its content-delivery-tool.md § Decided, question 45), which every game links: the list's ArrivedModels, Model's copy and its take methods, and Drawing's model path. 3,799 B more in the wasm and 34 B more in the JS, measured with fps's c3 records on kyoten's c3 before it to the byte."
+    },
+    {
+      "date": "2026-12-24",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 906768,
+      "js": 22375,
+      "code": 929143,
+      "why": "The yard's kit, fps's first model (kyoten's c4): a game naming a model holds a store of models in its world and kyoten::content's ModelReader, which reads a file through @kama/graphics' glTF loader, its document read and its validation rules, its scene build, its texture path and @kama/image's PNG decoder, none of which a game naming no model links. 237,579 B more in the wasm and 78 B more in the JS, measured with fps's c3 records on kyoten's c4 to the byte. The kit's file itself, 505,436 B, is fetched from the asset host and packed in the .data with the records until kama packs records alone (kyoten's KY-96), neither of which this record measures."
     }
   ]
 }
