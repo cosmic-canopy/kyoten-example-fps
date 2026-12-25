@@ -504,6 +504,24 @@
       "js": 22375,
       "code": 929143,
       "why": "The yard's kit, fps's first model (kyoten's c4): a game naming a model holds a store of models in its world and kyoten::content's ModelReader, which reads a file through @kama/graphics' glTF loader, its document read and its validation rules, its scene build, its texture path and @kama/image's PNG decoder, none of which a game naming no model links. 237,579 B more in the wasm and 78 B more in the JS, measured with fps's c3 records on kyoten's c4 to the byte. The kit's file itself, 505,436 B, is fetched from the asset host and packed in the .data with the records until kama packs records alone (kyoten's KY-96), neither of which this record measures."
+    },
+    {
+      "date": "2026-12-25",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 910664,
+      "js": 22399,
+      "code": 933063,
+      "why": "kyoten's bump to kama-graphics b8df3a7 with its half of glTF's unlit (kyoten's rendering.md § Decided, 2026-12-25): the glTF loader fps links through kyoten's ModelReader reads KHR_materials_unlit as a MeshBasicMaterial, its GLTFMaterial matched by the reader, names a material's extensions it does not draw, and reads a file in stages; the platform draws an unlit Material as a MeshBasicMaterial, each kept material either. 3,896 B more in the wasm and 24 B more in the JS, measured on kyoten's 86a1480 at kama-graphics 6c396ed to the byte."
+    },
+    {
+      "date": "2026-12-25",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 910042,
+      "js": 22372,
+      "code": 932414,
+      "why": "kyoten's question 46 and a fix to its c4 (kyoten's content-delivery-tool.md § Decided, 2026-12-24 and 2026-12-25), pushed together: a model's strip and fan read as Triangles, ModelTopology holding neither and the drawing's geometry two arms fewer, and a mesh drawn anew from a model's arrival keeping the list that last named it. 622 B less in the wasm and 27 B less in the JS, measured on kyoten's unlit commit to the byte."
     }
   ]
 }
