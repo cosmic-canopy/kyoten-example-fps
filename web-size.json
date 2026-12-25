@@ -531,6 +531,15 @@
       "js": 22412,
       "code": 933075,
       "why": "kyoten's bump to kama-graphics c33355c (kyoten's rendering.md § Decided, 2026-12-25): aoMap on MeshStandardMaterial and MeshBasicMaterial, LightingModel.indirect taking IndirectInputs, which every lit material builds, and the glTF loader fps links through kyoten's ModelReader reading a model's occlusion texture as its aoMap, its metalness map bound before its roughness map. 621 B more in the wasm and 40 B more in the JS, measured on kyoten's question 46 and c4's fix at kama-graphics b8df3a7 to the byte."
+    },
+    {
+      "date": "2026-12-25",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 912373,
+      "js": 22370,
+      "code": 934743,
+      "why": "kyoten's questions 48 and 47 (kyoten's content-delivery-tool.md § Decided, 2026-12-25), pushed together: Material's side, read from glTF's doubleSided and drawn, so the yard kit's 12 double-sided materials draw both faces, and kyoten's ModelReader naming each map a model's material holds as it drops it. 1,710 B more in the wasm and 42 B less in the JS, measured at kyoten's bump to kama-graphics c33355c to the byte."
     }
   ]
 }
