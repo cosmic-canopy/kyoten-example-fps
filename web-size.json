@@ -522,6 +522,15 @@
       "js": 22372,
       "code": 932414,
       "why": "kyoten's question 46 and a fix to its c4 (kyoten's content-delivery-tool.md § Decided, 2026-12-24 and 2026-12-25), pushed together: a model's strip and fan read as Triangles, ModelTopology holding neither and the drawing's geometry two arms fewer, and a mesh drawn anew from a model's arrival keeping the list that last named it. 622 B less in the wasm and 27 B less in the JS, measured on kyoten's unlit commit to the byte."
+    },
+    {
+      "date": "2026-12-25",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 910663,
+      "js": 22412,
+      "code": 933075,
+      "why": "kyoten's bump to kama-graphics c33355c (kyoten's rendering.md § Decided, 2026-12-25): aoMap on MeshStandardMaterial and MeshBasicMaterial, LightingModel.indirect taking IndirectInputs, which every lit material builds, and the glTF loader fps links through kyoten's ModelReader reading a model's occlusion texture as its aoMap, its metalness map bound before its roughness map. 621 B more in the wasm and 40 B more in the JS, measured on kyoten's question 46 and c4's fix at kama-graphics b8df3a7 to the byte."
     }
   ]
 }
