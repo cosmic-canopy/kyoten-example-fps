@@ -549,6 +549,15 @@
       "js": 22354,
       "code": 943128,
       "why": "kyoten's bump to kama-graphics bd164cd and @kama/gpu 0.1.1 (kyoten's rendering.md § Decided, 2026-12-25, and content-delivery-tool.md § Decided, 2026-12-25, question 49): each map sampled at its own texture coordinate set, a material's settings grown after a render drawn at the next, a texture's transform, three.js r187's, with glTF's KHR_texture_transform read by the loader fps links through kyoten's ModelReader, and the document read listing the files a model names. 8,401 B more in the wasm and 16 B less in the JS, against the entry before, measured at kyoten's questions 48 and 47 on kama-graphics c33355c, kyoten's code unchanged since."
+    },
+    {
+      "date": "2026-12-26",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 929095,
+      "js": 22407,
+      "code": 951502,
+      "why": "KYR-10's c5a and c5b (kyoten 26cb913 and 31ce85a, the 103rd session; content-delivery-tool.md § Decided, 2026-12-26, both built entries): a .gltf's other files, each listed in its model's manifest entry, then asked with it, gathered in the generated world by the frame tier's FileGathering and handed to ModelReader through a resolver over FilesNamed. fps's kit is one .glb, naming no other file, but its world holds models, so it links the gathering, the files handed to the reader and the platform's loop naming each line the world says by its own file. 476 B more in the wasm and 67 B more in the JS at c5a, and 7,845 B more in the wasm and 14 B less in the JS at c5b, against the entry before, measured at each commit."
     }
   ]
 }
