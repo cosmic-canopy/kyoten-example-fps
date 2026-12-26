@@ -540,6 +540,15 @@
       "js": 22370,
       "code": 934743,
       "why": "kyoten's questions 48 and 47 (kyoten's content-delivery-tool.md § Decided, 2026-12-25), pushed together: Material's side, read from glTF's doubleSided and drawn, so the yard kit's 12 double-sided materials draw both faces, and kyoten's ModelReader naming each map a model's material holds as it drops it. 1,710 B more in the wasm and 42 B less in the JS, measured at kyoten's bump to kama-graphics c33355c to the byte."
+    },
+    {
+      "date": "2026-12-25",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 920774,
+      "js": 22354,
+      "code": 943128,
+      "why": "kyoten's bump to kama-graphics bd164cd and @kama/gpu 0.1.1 (kyoten's rendering.md § Decided, 2026-12-25, and content-delivery-tool.md § Decided, 2026-12-25, question 49): each map sampled at its own texture coordinate set, a material's settings grown after a render drawn at the next, a texture's transform, three.js r187's, with glTF's KHR_texture_transform read by the loader fps links through kyoten's ModelReader, and the document read listing the files a model names. 8,401 B more in the wasm and 16 B less in the JS, against the entry before, measured at kyoten's questions 48 and 47 on kama-graphics c33355c, kyoten's code unchanged since."
     }
   ]
 }
