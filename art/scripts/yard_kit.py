@@ -22,8 +22,8 @@ THE PIECE CONTRACT:
     it at y 0. The floor's is its walking surface, its slabs below it.
   - Colours are material factors alone, a primitive a material, since kyoten draws no texture until its step 14. Every
     face is UV-mapped by a box projection, one UV unit a metre, so a texture can come later without a remodel.
-  - Until kyoten builds colliders from meshes (KYR-10 part 3), each piece collides as the box BOXES gives it, glTF's
-    axes: its centre above the origin and its size.
+  - A piece is drawn and collides as the one mesh, so it is modelled closed and with no part the player should walk
+    through: a wall and a pillar collide as their triangles, a crate, a drum and a barrier as their convex hull.
 
 The file's nodes stand the pieces on the floor in a row, so the file itself is a look at the kit.
 
@@ -41,17 +41,6 @@ import sys
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
-
-# Each piece's collision box until colliders come from meshes, in glTF's axes: (centre's height, size x, y, z).
-BOXES = {
-    "yard_floor": (-0.1, 20.0, 0.2, 20.0),
-    "crate": (0.5, 1.0, 1.0, 1.0),
-    "barrel": (0.44, 0.6, 0.88, 0.6),
-    "barrel_blue": (0.44, 0.6, 0.88, 0.6),
-    "wall": (1.5, 4.0, 3.0, 0.4),
-    "pillar": (1.5, 0.8, 3.0, 0.8),
-    "barrier": (0.4, 2.0, 0.8, 0.6),
-}
 
 # The materials, by name: an sRGB colour, its roughness and its metalness.
 MATERIALS = {

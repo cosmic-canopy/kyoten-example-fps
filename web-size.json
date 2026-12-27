@@ -567,6 +567,15 @@
       "js": 22376,
       "code": 960679,
       "why": "KYR-10's bump to kama-graphics 90cba3f and its c6 (kyoten 7307f78 and 7992de1, the 104th session; content-delivery-tool.md § Decided, 2026-12-26, both built entries). The bump: a model's maps are named by the loader itself, its texture decode switched off, 1,658 B more in the wasm and 1 B more in the JS. c6: each file read as the kinds that want it where its bytes are, on the page between frames here and natively on the loader thread, and handed back with its kind hidden, to land in its kind's store; fps's world holds models, so it links that reading, its gathering and each kind's inbox. 7,550 B more in the wasm and 32 B less in the JS, measured with its follow-up. Against the entry before, 951,502 B."
+    },
+    {
+      "date": "2026-12-27",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 947427,
+      "js": 22393,
+      "code": 969820,
+      "why": "KYR-10, part 3 (the 105th session; kyoten's docs/design/physics.md § Decided, 2026-12-26, questions 39 to 41): the kit collides as its own meshes. 9,141 B more: Jolt's ConvexHullShape and its builder, MeshShape and its tree, and ScaledShape, which a game of boxes linked none of; the adapter's shared shapes; kyoten::physics' points and joined triangles of a model's mesh; and the loader's lift of a collider's model and mesh. The same content with a box beside each piece was 960,679 B."
     }
   ]
 }

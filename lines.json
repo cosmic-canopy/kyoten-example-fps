@@ -77,6 +77,19 @@
         "src/player/player.records.json": 2
       },
       "why": "The yard's kit (kyoten's content-delivery-tool.md § Decided, 2026-12-24, question 45, and KYR-10 part 2's c4, the platform drawing a model's meshes): fps.records.json's six prefabs, the kit's crate, barrel, wall, pillar and barrier, each a mesh of models/yard_kit.glb by name, and solid, a box that collides and is not drawn; and the yard's 72 placements, 36 pieces, each with a solid beside it sized to the piece's box, since a collider is a unit box scaled by its entity and the tool refuses a static collider on a child under a chain a processor may move. Walls stand along the yard's edges and pillars at its corners, and crates, drums and barriers off the player's scripted walks; a placement a line, so the count is the yard's size. Each solid goes when kyoten builds colliders from meshes (KYR-10 part 3)."
+    },
+    {
+      "date": "2026-12-27",
+      "lines": 112,
+      "files": {
+        "content/fps.records.json": 12,
+        "content/scenes/yard/zone.0.0.records.json": 42,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/player.kama": 53,
+        "src/player/player.records.json": 2
+      },
+      "why": "The kit collides as its own meshes (kyoten's KYR-10, part 3; its docs/design/physics.md § Decided, 2026-12-26, questions 39 to 41): each piece's prefab holds a Collider made from the mesh it draws, a ConvexHull for the crate, the barrel and the barrier and a TriangleMesh for the wall and the pillar, on the lines they had, so solid, the box that collided and was not drawn, is gone with the 36 placed beside the pieces."
     }
   ]
 }
