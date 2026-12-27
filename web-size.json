@@ -558,6 +558,15 @@
       "js": 22407,
       "code": 951502,
       "why": "KYR-10's c5a and c5b (kyoten 26cb913 and 31ce85a, the 103rd session; content-delivery-tool.md § Decided, 2026-12-26, both built entries): a .gltf's other files, each listed in its model's manifest entry, then asked with it, gathered in the generated world by the frame tier's FileGathering and handed to ModelReader through a resolver over FilesNamed. fps's kit is one .glb, naming no other file, but its world holds models, so it links the gathering, the files handed to the reader and the platform's loop naming each line the world says by its own file. 476 B more in the wasm and 67 B more in the JS at c5a, and 7,845 B more in the wasm and 14 B less in the JS at c5b, against the entry before, measured at each commit."
+    },
+    {
+      "date": "2026-12-26",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 938303,
+      "js": 22376,
+      "code": 960679,
+      "why": "KYR-10's bump to kama-graphics 90cba3f and its c6 (kyoten 7307f78 and 7992de1, the 104th session; content-delivery-tool.md § Decided, 2026-12-26, both built entries). The bump: a model's maps are named by the loader itself, its texture decode switched off, 1,658 B more in the wasm and 1 B more in the JS. c6: each file read as the kinds that want it where its bytes are, on the page between frames here and natively on the loader thread, and handed back with its kind hidden, to land in its kind's store; fps's world holds models, so it links that reading, its gathering and each kind's inbox. 7,550 B more in the wasm and 32 B less in the JS, measured with its follow-up. Against the entry before, 951,502 B."
     }
   ]
 }
