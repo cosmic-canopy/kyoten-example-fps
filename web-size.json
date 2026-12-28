@@ -576,6 +576,15 @@
       "js": 22393,
       "code": 969820,
       "why": "KYR-10, part 3 (the 105th session; kyoten's docs/design/physics.md § Decided, 2026-12-26, questions 39 to 41): the kit collides as its own meshes. 9,141 B more: Jolt's ConvexHullShape and its builder, MeshShape and its tree, and ScaledShape, which a game of boxes linked none of; the adapter's shared shapes; kyoten::physics' points and joined triangles of a model's mesh; and the loader's lift of a collider's model and mesh. The same content with a box beside each piece was 960,679 B."
+    },
+    {
+      "date": "2026-12-28",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 949447,
+      "js": 22393,
+      "code": 971840,
+      "why": "KYR-94 (the 106th session; kyoten's docs/design/content-delivery-tool.md § Decided, 2026-12-27, question 52): a model's vertices and triangles leave the world once every placed entity waiting for its file is made. 2,020 B more: ModelLifetime, which decides when each model is handed over, let go or asked for again; a model's names kept in its place; the world's own table of its files, from which it asks for one while the game runs; and the loop's hand-over of what the platform lacks."
     }
   ]
 }
