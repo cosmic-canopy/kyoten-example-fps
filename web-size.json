@@ -585,6 +585,15 @@
       "js": 22393,
       "code": 971840,
       "why": "KYR-94 (the 106th session; kyoten's docs/design/content-delivery-tool.md § Decided, 2026-12-27, question 52): a model's vertices and triangles leave the world once every placed entity waiting for its file is made. 2,020 B more: ModelLifetime, which decides when each model is handed over, let go or asked for again; a model's names kept in its place; the world's own table of its files, from which it asks for one while the game runs; and the loop's hand-over of what the platform lacks."
+    },
+    {
+      "date": "2026-12-28",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 948803,
+      "js": 22393,
+      "code": 971196,
+      "why": "KYR-10, part 4's edge removal (the 107th session; kyoten's docs/design/physics.md § Decided, 2026-12-28, question 55, item 6): Jolt's adapter turns enhancedInternalEdgeRemoval on for triangles, kinematic bodies and characters. 12 B more before compression, 4,432,881 B against 4,432,869, and 644 B less after it, which is brotli's packing and no code gone: the commit before it, measured beside it, was the record's 949,447 B."
     }
   ]
 }
