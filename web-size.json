@@ -639,6 +639,15 @@
       "js": 24294,
       "code": 1105191,
       "why": "KYR-10's part 4 (kyoten's docs/design/components.md § Decided, 2026-12-28, a model placed whole, its built entry): 13,438 B more. The content reader takes model and scene on a prefab, a child and a placement, holds children to a model's parts and says why a name is none of them, and reads each scene's parts from the asset manifest; the demo places no model whole yet, so it carries the reader alone."
+    },
+    {
+      "date": "2026-12-29",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1104623,
+      "js": 24297,
+      "code": 1128920,
+      "why": "The bump to @kama/graphics 016494b (kyoten c83f207), for the most part: 23,729 B more than the last record, and 26,437 more than just before it, in one measure with a placed model's lights and cameras (kyoten af8f4e3), which take 85 B off the hello cube. This game's kit is read from .glb, so beside geometric roughness and frustum culling it links the loader's half of normal maps, the tangents made for a mesh that has none. What a placed model's files give, now behind a contract (kyoten 3670ba7), had taken 2,708 B off first."
     }
   ]
 }
