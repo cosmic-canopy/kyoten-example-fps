@@ -603,6 +603,24 @@
       "js": 22389,
       "code": 971871,
       "why": "@kama/image 0.1.4 in place of 0.1.1, no code of kyoten's: @kama/graphics 0.2.0 went onto the registry on 2026-12-28, and from then every install took the newer image, where the locks had named 0.1.1. The locks name both now."
+    },
+    {
+      "date": "2026-12-28",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 953486,
+      "js": 22448,
+      "code": 975934,
+      "why": "KYR-10, part 4's first step (the 108th session; kyoten's docs/design/components.md § Decided, 2026-12-28, question 57): a child a record adds to something it builds on holds \"new\": true, and the loader holds each child to what is there, in the build's words, once every record is read. 4,063 B more, the check and its refusals, the commit before it measured beside it at the record's 971,871 B."
+    },
+    {
+      "date": "2026-12-28",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1065369,
+      "js": 24269,
+      "code": 1089638,
+      "why": "The bump to @kama/graphics 0.2.0 (kama-graphics 7bbc239, from 90cba3f), which part 4 needs for a model's nodes read with no GPU: 113,704 B more. Its glTF loader reads a KTX2 and a JPEG since 0.2.0, and links Basis Universal's transcoder for it, 97 KB after brotli for any page that can read one (kyoten's docs/design/rendering.md § Decided, 2026-12-27). kyoten's reader decodes no image until textures are drawn (KYR-10's step 14), so until then the demo carries it unused. The renderer's own part is about the hello cube's, 5,825 B."
     }
   ]
 }
