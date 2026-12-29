@@ -647,7 +647,7 @@
       "wasm": 1104623,
       "js": 24297,
       "code": 1128920,
-      "why": "The bump to @kama/graphics 016494b (kyoten c83f207), for the most part: 23,729 B more than the last record, and 26,437 more than just before it, in one measure with a placed model's lights and cameras (kyoten af8f4e3), which take 85 B off the hello cube. This game's kit is read from .glb, so beside geometric roughness and frustum culling it links the loader's half of normal maps, the tangents made for a mesh that has none. What a placed model's files give, now behind a contract (kyoten 3670ba7), had taken 2,708 B off first."
+      "why": "The bump to @kama/graphics 016494b (kyoten 44aa6e0), for the most part: 23,729 B more than the last record, and 26,437 more than just before it, in one measure with a placed model's lights and cameras (kyoten 07712ce), which take 85 B off the hello cube. This game's kit is read from .glb, so beside geometric roughness and frustum culling it links the loader's half of normal maps, the tangents made for a mesh that has none. What a placed model's files give, now behind a contract (kyoten e7b2949), had taken 2,708 B off first."
     }
   ]
 }
