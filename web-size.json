@@ -630,6 +630,15 @@
       "js": 24367,
       "code": 1091753,
       "why": "KYR-15 (kyoten's docs/design/audio.md § Decided, 2026-12-28): 2,115 B more. The loop takes a sound player, a silent game's doing nothing, and content files gain a sounds and a buses section, laid by name over each layer's, with its refusals; the demo describes no sound yet, and none of @kama/audio is in it."
+    },
+    {
+      "date": "2026-12-29",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1080897,
+      "js": 24294,
+      "code": 1105191,
+      "why": "KYR-10's part 4 (kyoten's docs/design/components.md § Decided, 2026-12-28, a model placed whole, its built entry): 13,438 B more. The content reader takes model and scene on a prefab, a child and a placement, holds children to a model's parts and says why a name is none of them, and reads each scene's parts from the asset manifest; the demo places no model whole yet, so it carries the reader alone."
     }
   ]
 }
