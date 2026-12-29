@@ -621,6 +621,15 @@
       "js": 24269,
       "code": 1089638,
       "why": "The bump to @kama/graphics 0.2.0 (kama-graphics 7bbc239, from 90cba3f), which part 4 needs for a model's nodes read with no GPU: 113,704 B more. Its glTF loader reads a KTX2 and a JPEG since 0.2.0, and links Basis Universal's transcoder for it, 97 KB after brotli for any page that can read one (kyoten's docs/design/rendering.md § Decided, 2026-12-27). kyoten's reader decodes no image until textures are drawn (KYR-10's step 14), so until then the demo carries it unused. The renderer's own part is about the hello cube's, 5,825 B."
+    },
+    {
+      "date": "2026-12-29",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1067386,
+      "js": 24367,
+      "code": 1091753,
+      "why": "KYR-15 (kyoten's docs/design/audio.md § Decided, 2026-12-28): 2,115 B more. The loop takes a sound player, a silent game's doing nothing, and content files gain a sounds and a buses section, laid by name over each layer's, with its refusals; the demo describes no sound yet, and none of @kama/audio is in it."
     }
   ]
 }
