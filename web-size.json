@@ -648,6 +648,15 @@
       "js": 24297,
       "code": 1128920,
       "why": "The bump to @kama/graphics 016494b (kyoten 44aa6e0), for the most part: 23,729 B more than the last record, and 26,437 more than just before it, in one measure with a placed model's lights and cameras (kyoten 07712ce), which take 85 B off the hello cube. This game's kit is read from .glb, so beside geometric roughness and frustum culling it links the loader's half of normal maps, the tangents made for a mesh that has none. What a placed model's files give, now behind a contract (kyoten e7b2949), had taken 2,708 B off first."
+    },
+    {
+      "date": "2026-12-29",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1110117,
+      "js": 24356,
+      "code": 1134473,
+      "why": "kyoten's KYR-10 part 4, a placed model's collision (kyoten's docs/design/physics.md § Decided, 2026-12-29), for 5,397 B of the 5,553 B more, against kyoten c432ff3 just before it, measured the same day. The demo places no model whole yet, so it carries what every game with physics does: StaticBody and its hooks, a collider made of its mesh's points where a shear puts them, the static body of many shapes in Jolt's adapter, and the content reader's collide. The other 156 B came with kyoten's sound on a web page (c432ff3)."
     }
   ]
 }
