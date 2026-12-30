@@ -697,6 +697,16 @@
       "audio": 62681,
       "code": 1360161,
       "why": "textures, kyoten's step 14 (its docs/design/rendering.md § Decided, 2026-12-30), 19,987 B: the kit's own pictures drawn, and the four the yard's records name, each read, handed to the platform and decoded when it is first drawn. The decoders themselves were here before, with the glTF loader. Measured with @kama/graphics at 887f7e6 and @kama/audio at 53c8b7e, and not split between them, but for the audio program, 31 B less. The pictures are not code: the kit's file is 1,209,840 B where it was 505,436, and the four beside it are 401,573 B."
+    },
+    {
+      "date": "2026-12-30",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1269425,
+      "js": 27111,
+      "audio": 62681,
+      "code": 1359217,
+      "why": "@kama/graphics from 887f7e6 to f73510b (kyoten's docs/design/rendering.md § Decided, 2026-12-30): 944 B less. Each instance's record is kept as the GPU reads it, so the code that packed one a byte at a time is gone, 913 B of wasm. The other 31 are the page's JS, measured on Linux where the record before was on Windows: this same JS with Windows's line endings (kyoten's KY-79) is 82 B more."
     }
   ]
 }
