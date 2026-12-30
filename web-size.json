@@ -677,6 +677,16 @@
       "audio": 62631,
       "code": 1340057,
       "why": "@kama/graphics' automatic instancing (its GFX-2; kyoten's docs/design/rendering.md § Decided, 2026-12-29), 3,736 B: what shares a geometry and a material is one draw a pass, its instances kept in groups that each view shows through a list. It is the one change since the last record, measured with that package at b47ac78. kyoten's hello cube grew 7,136 B for the same; why this game grew less was not looked for."
+    },
+    {
+      "date": "2026-12-30",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1250462,
+      "js": 27000,
+      "audio": 62712,
+      "code": 1340174,
+      "why": "a placed sound narrowed near the listener and above or below it, and a sound's placing settings set as it plays (@kama/audio 3f9ad4c, its AUD-30's steps 7a and 7b): 117 B, most of it in the page's audio program. Measured with @kama/graphics at b47ac78, as the record before; at 1bebd88, before its instancing, the same change was 333 B, 1,336,654 in all."
     }
   ]
 }
