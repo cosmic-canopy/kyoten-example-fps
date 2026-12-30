@@ -1,0 +1,52 @@
+import { std::math::sqrt, kyoten::frame::PlaySound, kyoten::frame::SoundId, kyoten::frame::Time,
+         kyoten::world::WorldTransform, kyoten::physics::CharacterGround, kyoten::physics::GroundState };
+export { Feet, tread };
+
+// What the player's feet sound like, the game's own: a footstep each `stride` metres it walks, a jump and a landing. The
+// last two are what `tread` keeps: the metres since the last footstep, and whether it stood on the ground a step ago.
+@generate(Serializable, Deserializable)
+type value Feet {
+    @field public SoundId step;
+    @field public SoundId jump;
+    @field public SoundId land;
+    @field public float32 stride = 1.8;
+    @field public float32 walked = 0;
+    @field public bool standing = false;
+    public default ctor make() {
+        this.step = SoundId.none();
+        this.jump = SoundId.none();
+        this.land = SoundId.none();
+    }
+}
+
+// Each step, once the physics module has moved the character: the sound of what its feet did, asked for at its feet. The
+// player's own are not placed in the world (the records' `"placed": false`), since a foot right below the camera would be
+// heard hard to one side at the first sidestep; a character seen from outside would have its own, placed. It steps by how
+// far it went over the ground, so walking against a wall is silent, and so is riding a moving floor. A walk begins
+// half a stride in, so its first footstep comes soon, and a landing is a footstep of its own.
+fn void tread(ref Feet feet, const ref CharacterGround ground, const ref WorldTransform body, const ref Time time,
+              ref PlaySound sounds) {
+    bool stood = feet.standing;
+    feet.standing = ground.state == GroundState::Ground;
+    if (!feet.standing) {
+        if (stood && ground.velocity.y > 0.0) { sounds.add(sound: feet.jump, at: body.world()); }
+        return;
+    }
+    if (!stood) {
+        feet.walked = 0.0;
+        sounds.add(sound: feet.land, at: body.world());
+        return;
+    }
+    float32 x = ground.velocity.x - ground.groundVelocity.x;
+    float32 z = ground.velocity.z - ground.groundVelocity.z;
+    float32 speed = sqrt(x: x * x + z * z);
+    if (speed < 0.1) {
+        feet.walked = feet.stride / 2.0;
+        return;
+    }
+    feet.walked = feet.walked + speed * time.dt;
+    if (feet.walked >= feet.stride) {
+        feet.walked = feet.walked - feet.stride;
+        sounds.add(sound: feet.step, at: body.world());
+    }
+}

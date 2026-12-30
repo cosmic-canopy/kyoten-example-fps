@@ -1,2 +1,3 @@
-{ "processors": { "walk": { "phase": "Update" }, "tilt": { "phase": "Update" } },
+{ "processors": { "walk": { "phase": "Update" }, "tilt": { "phase": "Update" },
+                  "tread": { "phase": "Constraints", "after": ["kyoten::physics::readBodies"] } },
   "actions":    { "move": { "kind": "Vector2" }, "look": { "kind": "Vector2", "delta": true }, "jump": { "kind": "Digital" } } }

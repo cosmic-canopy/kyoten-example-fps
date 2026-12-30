@@ -11,9 +11,10 @@ An example game, and its own repository. It normally sits at `examples/games/fps
   `../../../tools/kyoten/out/kyoten run kama.json --kama <kama>`.
 - It is the FPS demo, at the first slice's step 12: a player on kyoten's physics, Jolt named as its backend in
   `src/fps.records.json`. The game never imports Jolt. kyoten's tool tests play it by script
-  (`tools/kyoten/tests/src/example_tests.kama`): add a case there, red first, for anything the player gains.
+  (`tools/kyoten/tests/src/example_tests.kama`): add a case there, red first, for anything the player gains,
+  and one that listens (`--write-sound`) for anything it sounds.
 - kyoten's `tools/test.sh` holds its two records: `lines.json`, its own non-blank lines, comments included, and
-  `web-size.json`, its web code as a player gets it. Each is raised only with a written reason, by kyoten's
-  `tools/update-lines.sh` and `tools/update-web-size.sh`, and committed here. Neither is a budget: a raise is never
-  refused.
+  `web-size.json`, its web code as a player gets it, the page's audio program among it. Each is raised only with a
+  written reason, by kyoten's `tools/update-lines.sh` and `tools/update-web-size.sh`, and committed here. Neither is a
+  budget: a raise is never refused.
 - A kama gap found here is recorded in kyoten's `docs/KAMA_GAPS.md`.

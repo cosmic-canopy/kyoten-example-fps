@@ -1,5 +1,5 @@
 {
-  "measures": "the game as a player gets it: built for the web through the kyoten tool at --release (`kyoten build <game>/kama.json --release --target WASM`); its wasm plus its JS, each at brotli quality 11, without the page shell or assets (tools/web-size.mjs in kyoten, research/web-baseline.md § Method). Each entry is a size the build had on the emcc it names, and why.",
+  "measures": "the game as a player gets it: built for the web through the kyoten tool at --release (`kyoten build <game>/kama.json --release --target WASM`); its wasm plus its JS, and since it sounds its page's audio program, each at brotli quality 11, without the page shell or assets (tools/web-size.mjs in kyoten, research/web-baseline.md § Method). Each entry is a size the build had on the emcc it names, and why.",
   "history": [
     {
       "date": "2026-12-05",
@@ -657,6 +657,16 @@
       "js": 24356,
       "code": 1134473,
       "why": "kyoten's KYR-10 part 4, a placed model's collision (kyoten's docs/design/physics.md § Decided, 2026-12-29), for 5,397 B of the 5,553 B more, against kyoten c432ff3 just before it, measured the same day. The demo places no model whole yet, so it carries what every game with physics does: StaticBody and its hooks, a collider made of its mesh's points where a shear puts them, the static body of many shapes in Jolt's adapter, and the content reader's collide. The other 156 B came with kyoten's sound on a web page (c432ff3)."
+    },
+    {
+      "date": "2026-12-29",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1246668,
+      "js": 27022,
+      "audio": 62631,
+      "code": 1336321,
+      "why": "The player's feet are heard (kyoten's KYR-15; its docs/design/audio.md § Decided, 2026-12-28 and 29), so the game carries sound for the first time: 201,848 B more. 139,217 of it is in the page, kyoten's audio module and the package under it, @kama/audio, with its WAV decoder; and 62,631 is the page's audio program, a second one that mixes on the browser's audio thread, which kyoten builds for a game that sounds and this record counts from now on. The package links its mixer into both (its AUD-59)."
     }
   ]
 }

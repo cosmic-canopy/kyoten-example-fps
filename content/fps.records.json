@@ -5,8 +5,13 @@
                 "wall":    { "Mesh": { "model": "models/yard_kit.glb", "mesh": "wall" }, "Collider": { "shape": "TriangleMesh" } },
                 "pillar":  { "Mesh": { "model": "models/yard_kit.glb", "mesh": "pillar" }, "Collider": { "shape": "TriangleMesh" } },
                 "barrier": { "Mesh": { "model": "models/yard_kit.glb", "mesh": "barrier" }, "Collider": { "shape": "ConvexHull" } },
-                "player": { "Character": {}, "Walker": {}, "Aim": { "head": "head" }, "Actions": { "player": 1 }, "Cursor": { "player": 1, "mode": "Locked" },
+                "player": { "Character": {}, "Walker": {}, "Aim": { "head": "head" }, "Feet": { "step": "step", "jump": "jump", "land": "land" },
+                            "Actions": { "player": 1 }, "Cursor": { "player": 1, "mode": "Locked" },
                             "children": { "head": { "RelativeTransform": { "position": { "y": 1.6 } }, "Camera": {} } } } },
+  "sounds":   { "step": { "placed": false, "gain": 0.6, "randomPitch": 60, "randomVolume": 1.5, "variations": [
+                    { "name": "sounds/step_1.wav" }, { "name": "sounds/step_2.wav" }, { "name": "sounds/step_3.wav" }, { "name": "sounds/step_4.wav" } ] },
+                "jump": { "placed": false, "gain": 0.6, "variations": [ { "name": "sounds/jump.wav" } ] },
+                "land": { "placed": false, "gain": 0.6, "variations": [ { "name": "sounds/land.wav" } ] } },
   "bindings": { "move": { "keyboard": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD" }, "gamepad": { "x": "LeftX", "y": "LeftY" } },
                 "look": { "mouse": "Motion", "gamepad": { "x": "RightX", "y": "RightY", "filters": [ { "scale": 1500 } ] } },
                 "jump": { "keyboard": "Space", "gamepad": "South" } } }
