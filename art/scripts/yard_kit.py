@@ -1,6 +1,8 @@
-"""yard_kit.py — the FPS demo's yard kit: low-poly, flat-coloured pieces, one GLB, each piece one named mesh.
+"""yard_kit.py — the FPS demo's yard kit: low-poly pieces and the pictures they are painted with, one GLB, each piece
+one named mesh, and beside it the pictures the yard's own boxes are painted with.
 
-    blender -b --factory-startup -P art/scripts/yard_kit.py -- [--out content/models/yard_kit.glb] [--render DIR]
+    blender -b --factory-startup -P art/scripts/yard_kit.py -- [--out content/models/yard_kit.glb]
+        [--textures content/textures] [--render DIR]
 
 A record places a piece by its mesh's name, as kyoten reads a model's mesh (its content-delivery-tool.md § Decided,
 question 35):
@@ -20,12 +22,18 @@ THE PIECE CONTRACT:
   - Metres, +Y up and the front facing -Z in glTF, as kyoten's coordinates are (Blender: Z up, front +Y).
   - A piece's origin is its ground contact, at the centre of its footprint, so a record standing it on the ground places
     it at y 0. The floor's is its walking surface, its slabs below it.
-  - Colours are material factors alone, a primitive a material, since kyoten draws no texture until its step 14. Every
-    face is UV-mapped by a box projection, one UV unit a metre, so a texture can come later without a remodel.
+  - A primitive a material. Each is a colour, and most a grey picture multiplied by it, so one picture serves every tone
+    of concrete; the wall's concrete and the crate's boards have a normal map too, and paint and steel one of how rough
+    they are. Every face is UV-mapped by a box projection, a picture as many metres wide as `PICTURES` says, the wooden
+    frame's turned so its grain runs along each piece.
   - A piece is drawn and collides as the one mesh, so it is modelled closed and with no part the player should walk
     through: a wall and a pillar collide as their triangles, a crate, a drum and a barrier as their convex hull.
 
 The file's nodes stand the pieces on the floor in a row, so the file itself is a look at the kit.
+
+THE PICTURES are painted by this script too, from noise it makes itself, 512 texels square, and each repeats without a
+seam. The kit's are inside its file. `slabs` and `planks`, each with its normal map, are written to --textures, and the
+yard's records name them in a `Material`, for a box of the engine's own.
 
 --render DIR also writes two Cycles renders there, which are not part of the file: `kit.png`, the pieces in a row,
 and `yard.png`, a yard laid out from them, seen from a player's eye. They are a preview drawn by Blender, never
@@ -36,10 +44,14 @@ Deterministic: no randomness, no clock; two runs write byte-identical files.
 
 import math
 import os
+import struct
 import sys
+import tempfile
+import zlib
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 # The materials, by name: an sRGB colour, its roughness and its metalness.
@@ -58,6 +70,24 @@ MATERIALS = {
     "joint": ((0.22, 0.22, 0.21), 1.0, 0.0),
 }
 
+# What each is painted with: a grey picture its colour multiplies, a normal map and a picture of how rough it is, None
+# where it has none, and how many metres of it a picture covers.
+PICTURES = {
+    "wood_light": ("boards", "boards_normal", None, 1.0),
+    "wood_dark": ("grain", None, None, 1.0),
+    "paint_red": (None, None, "scuffs", 1.0),
+    "paint_blue": (None, None, "scuffs", 1.0),
+    "metal_dark": (None, None, "scuffs", 1.0),
+    "concrete": ("concrete", "concrete_normal", None, 2.0),
+    "concrete_dark": ("concrete", "concrete_normal", None, 2.0),
+    "concrete_light": ("concrete", "concrete_normal", None, 2.0),
+    "slab_a": ("concrete", "concrete_normal", None, 2.0),
+    "slab_b": ("concrete", "concrete_normal", None, 2.0),
+}
+
+# The materials whose picture runs along each face's longest edge, as a board's grain does.
+ALONG = {"wood_dark"}
+
 
 def linear(c):
     """An sRGB channel as the linear value Blender and glTF store."""
@@ -66,7 +96,7 @@ def linear(c):
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opts = {"out": "content/models/yard_kit.glb", "render": None}
+    opts = {"out": "content/models/yard_kit.glb", "textures": "content/textures", "render": None}
     i = 0
     while i < len(argv):
         key = argv[i].lstrip("-")
@@ -77,18 +107,245 @@ def parse_args():
     return opts
 
 
-def make_materials():
+# ---- The pictures ----------------------------------------------------------------------------------------------------
+#
+# Each is painted here from sums of repeating noise, an array a number a texel, so it repeats without a seam and comes
+# out the same on each run. Two kinds:
+#   - in the kit's own file, read by its materials: `concrete`, `boards` and `grain`, grey, each multiplied by a
+#     material's own colour, so one picture serves every tone; `scuffs`, how rough paint and steel are; and a normal
+#     map for the two that stand proud of their surface;
+#   - beside it in content/textures/, for the yard's boxes, which a record paints: `slabs` and `planks`, the same way.
+
+SIDE = 512
+
+
+def hashed(x, y, seed):
+    """A number from 0 to 1 for each lattice point, the same on every machine: whole numbers alone."""
+    h = (x.astype(np.uint32) * np.uint32(374761393) + y.astype(np.uint32) * np.uint32(668265263)
+         + np.uint32(seed * 2246822519 & 0xFFFFFFFF))
+    h = (h ^ (h >> np.uint32(13))) * np.uint32(1274126177)
+    h = h ^ (h >> np.uint32(16))
+    return (h & np.uint32(0xFFFF)).astype(np.float64) / 65535.0
+
+
+def noise(across, down, seed):
+    """Smooth noise from 0 to 1 over the picture, `across` by `down` cells of it, repeating at its edges."""
+    u = np.arange(SIDE) * across / SIDE
+    v = np.arange(SIDE) * down / SIDE
+    x0, y0 = np.floor(u).astype(np.int64), np.floor(v).astype(np.int64)
+    fx, fy = u - x0, v - y0
+    fx, fy = fx * fx * (3 - 2 * fx), (fy * fy * (3 - 2 * fy))[:, None]
+    gx, gy = np.meshgrid(x0 % across, y0 % down)
+    hx, hy = np.meshgrid((x0 + 1) % across, (y0 + 1) % down)
+    top = hashed(gx, gy, seed) * (1 - fx) + hashed(hx, gy, seed) * fx
+    low = hashed(gx, hy, seed) * (1 - fx) + hashed(hx, hy, seed) * fx
+    return top * (1 - fy) + low * fy
+
+
+def layered(across, down, seed, layers=5, fade=0.5):
+    """`layers` of noise, each twice as fine as the one before and `fade` as strong, from 0 to 1."""
+    out, strength, total = np.zeros((SIDE, SIDE)), 1.0, 0.0
+    for k in range(layers):
+        out += noise(across << k, down << k, seed + k) * strength
+        total += strength
+        strength *= fade
+    return out / total
+
+
+def step(a, b, x):
+    t = np.clip((x - a) / (b - a), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def seams(count, width, axis):
+    """1 on the lines that cut the picture into `count` along `axis`, 0 down and 1 across, `width` of a part wide; 0
+    elsewhere."""
+    at = (np.arange(SIDE) + 0.5) * count / SIDE
+    off = np.minimum(at % 1.0, 1.0 - at % 1.0)
+    line = 1.0 - step(width * 0.35, width, off)
+    return np.repeat(line[:, None], SIDE, axis=1) if axis == 0 else np.repeat(line[None, :], SIDE, axis=0)
+
+
+def part(count, axis, seed):
+    """A number from 0 to 1 for each of the `count` parts along `axis`."""
+    k = (np.arange(SIDE) * count // SIDE).astype(np.int64)
+    n = hashed(k, np.zeros_like(k), seed)
+    return np.repeat(n[:, None], SIDE, axis=1) if axis == 0 else np.repeat(n[None, :], SIDE, axis=0)
+
+
+def concrete():
+    """Cast concrete, 2 m of it: broad stains, fine sand, and pits left by air. Its tone, and its height in metres."""
+    broad, sand = layered(3, 3, 11), layered(32, 32, 23, layers=4, fade=0.8)
+    pits = step(0.80, 0.90, noise(40, 40, 31)) * step(0.35, 0.65, noise(7, 7, 37))
+    tone = 0.90 + (broad - 0.5) * 0.22 + (sand - 0.5) * 0.14 - pits * 0.24
+    return tone, (sand - 0.5) * 0.0022 - pits * 0.0040 + (broad - 0.5) * 0.004
+
+
+def wooden(boards, gaps=1.0):
+    """1 m of wood, its grain across the picture, in `boards` boards one under another, or one piece where that is 1, and
+    how open the gaps between them are, 1 for bare boards."""
+    shift = part(boards, 0, 71) if boards > 1 else np.zeros((SIDE, SIDE))
+    bend = (layered(2, 4, 41, layers=3) - 0.5) * 0.5
+    down = (np.arange(SIDE) / SIDE)[:, None]
+    rings = 0.5 + 0.5 * np.sin(2 * math.pi * (down * 14 + bend * 3 + np.round(shift * 9)))
+    fibre = layered(4, 128, 53, layers=2)
+    tone = 0.86 + (rings - 0.5) * 0.16 + (fibre - 0.5) * 0.26 + (shift - 0.5) * 0.16
+    high = (fibre - 0.5) * 0.0012 + (rings - 0.5) * 0.0008
+    if boards > 1:
+        gap = seams(boards, 0.045, 0) * gaps
+        tone, high = tone * (1 - gap * 0.62), high - gap * 0.006
+    return tone, high
+
+
+def slabs():
+    """2 m of paving, four slabs to it, each its own tone, sand in the joints."""
+    tone, high = concrete()
+    joint = np.maximum(seams(2, 0.022, 0), seams(2, 0.022, 1))
+    each = hashed(np.repeat((np.arange(SIDE) * 2 // SIDE)[None, :], SIDE, axis=0),
+                  np.repeat((np.arange(SIDE) * 2 // SIDE)[:, None], SIDE, axis=1), 97)
+    return (tone + (each - 0.5) * 0.10) * (1 - joint * 0.55), high - joint * 0.008
+
+
+def scuffs():
+    """How rough paint and steel are, 1 m of it: worn smooth in patches, rougher where it is scratched."""
+    worn = layered(4, 4, 131, layers=4)
+    scratch = step(0.72, 0.86, layered(3, 96, 149, layers=2)) * step(0.45, 0.7, noise(5, 5, 151))
+    return np.clip(0.62 + (worn - 0.5) * 0.5 + scratch * 0.3, 0.0, 1.0)
+
+
+def bumps(high, metres):
+    """The normal map of `high`, heights in metres of a picture `metres` across: glTF's, green up the picture."""
+    texel = metres / SIDE
+    across = (np.roll(high, -1, axis=1) - np.roll(high, 1, axis=1)) / (2 * texel)
+    up = (np.roll(high, 1, axis=0) - np.roll(high, -1, axis=0)) / (2 * texel)
+    n = np.stack([-across, -up, np.ones_like(high)], axis=-1)
+    return n / np.sqrt((n * n).sum(axis=-1, keepdims=True)) * 0.5 + 0.5
+
+
+def png(values):
+    """An 8-bit PNG of `values` from 0 to 1, grey, or red, green and blue: each row's filter the one whose bytes are
+    smallest, as libpng picks one."""
+    px = np.floor(np.clip(values, 0.0, 1.0) * 255.0 + 0.5).astype(np.int16)
+    wide = 1 if px.ndim == 2 else px.shape[2]
+    px = px.reshape(px.shape[0], -1)
+    left = np.pad(px, ((0, 0), (wide, 0)))[:, :-wide]
+    above = np.pad(px, ((1, 0), (0, 0)))[:-1]
+    corner = np.pad(above, ((0, 0), (wide, 0)))[:, :-wide]
+    guess = left + above - corner
+    da, db, dc = np.abs(guess - left), np.abs(guess - above), np.abs(guess - corner)
+    paeth = np.where((da <= db) & (da <= dc), left, np.where(db <= dc, above, corner))
+    tries = np.stack([px, px - left, px - above, px - (left + above) // 2, px - paeth]).astype(np.uint8)
+    cost = np.abs(tries.astype(np.int8).astype(np.int64)).sum(axis=2).argmin(axis=0)
+    rows = b"".join(bytes([k]) + tries[k, y].tobytes() for y, k in enumerate(cost))
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    head = struct.pack(">IIBBBBB", px.shape[1] // wide, px.shape[0], 8, 0 if wide == 1 else 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+
+def mean_light(tone):
+    """The mean of a grey picture as light, linear, which its materials' colours are divided by."""
+    c = np.floor(np.clip(tone, 0.0, 1.0) * 255.0 + 0.5) / 255.0
+    return float(np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4).mean())
+
+
+def write(folder, name, data):
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, name + ".png")
+    with open(path, "wb") as f:
+        f.write(data)
+    return path
+
+
+def paint_kit(folder):
+    """The kit's own pictures written to `folder` and loaded, and what each grey one's colours are divided by."""
+    cast, cast_high = concrete()
+    wood, wood_high = wooden(5)
+    grain, _ = wooden(1)
+    rough = scuffs()
+    # Read as glTF reads it, how rough in green and how metallic in blue: all of it, so a material's own number is it.
+    packed = np.stack([np.ones_like(rough), rough, np.ones_like(rough)], axis=-1)
+    images = {}
+    for name, values, colours in (("concrete", cast, True), ("concrete_normal", bumps(cast_high, 2.0), False),
+                                  ("boards", wood, True), ("boards_normal", bumps(wood_high, 1.0), False),
+                                  ("grain", grain, True), ("scuffs", packed, False)):
+        image = bpy.data.images.load(write(folder, name, png(values)))
+        image.name = name
+        image.colorspace_settings.name = "sRGB" if colours else "Non-Color"
+        images[name] = image
+    means = {"concrete": mean_light(cast), "boards": mean_light(wood), "grain": mean_light(grain),
+             "scuffs": float(rough.mean())}
+    return images, means
+
+
+def paint_boxes(folder):
+    """The pictures the yard's records name, for the engine's own boxes."""
+    paved, paved_high = slabs()
+    # Painted over, so its gaps are half full.
+    wood, wood_high = wooden(4, gaps=0.5)
+    write(folder, "slabs", png(paved))
+    write(folder, "slabs_normal", png(bumps(paved_high, 2.0)))
+    write(folder, "planks", png(wood))
+    write(folder, "planks_normal", png(bumps(wood_high, 1.0)))
+
+
+def make_materials(images, means):
     made = {}
     for name in sorted(MATERIALS):
         (r, g, b), rough, metal = MATERIALS[name]
+        tone, normal, worn, _ = PICTURES.get(name, (None, None, None, 1.0))
         m = bpy.data.materials.new(name)
         m.use_nodes = True
-        bsdf = m.node_tree.nodes["Principled BSDF"]
-        bsdf.inputs["Base Color"].default_value = (linear(r), linear(g), linear(b), 1.0)
-        bsdf.inputs["Roughness"].default_value = rough
-        bsdf.inputs["Metallic"].default_value = metal
+        nodes, links = m.node_tree.nodes, m.node_tree.links
+        bsdf = nodes["Principled BSDF"]
+        colour = (linear(r), linear(g), linear(b), 1.0)
+
+        def picture(of):
+            node = nodes.new("ShaderNodeTexImage")
+            node.image = images[of]
+            return node.outputs["Color"]
+
+        def times(value, by, into):
+            node = nodes.new("ShaderNodeMath")
+            node.operation = "MULTIPLY"
+            links.new(value, node.inputs[0])
+            node.inputs[1].default_value = by
+            links.new(node.outputs[0], into)
+
+        if tone is None:
+            bsdf.inputs["Base Color"].default_value = colour
+        else:
+            # Multiplied as glTF's `baseColorFactor` is, and made as light, on the whole, as the colour alone.
+            node = nodes.new("ShaderNodeMix")
+            node.data_type, node.blend_type = "RGBA", "MULTIPLY"
+            node.inputs[0].default_value = 1.0
+            links.new(picture(tone), node.inputs[6])
+            node.inputs[7].default_value = (*(min(1.0, c / means[tone]) for c in colour[:3]), 1.0)
+            links.new(node.outputs[2], bsdf.inputs["Base Color"])
+        if normal is not None:
+            node = nodes.new("ShaderNodeNormalMap")
+            links.new(picture(normal), node.inputs["Color"])
+            links.new(node.outputs["Normal"], bsdf.inputs["Normal"])
+        if worn is None:
+            bsdf.inputs["Roughness"].default_value = rough
+            bsdf.inputs["Metallic"].default_value = metal
+        else:
+            node = nodes.new("ShaderNodeSeparateColor")
+            links.new(picture(worn), node.inputs[0])
+            times(node.outputs[1], min(1.0, rough / means[worn]), bsdf.inputs["Roughness"])
+            times(node.outputs[2], metal, bsdf.inputs["Metallic"])
         made[name] = m
     return made
+
+
+def along(points):
+    """The UVs `points` turned so the face's longest edge runs across the picture."""
+    edges = [points[(k + 1) % len(points)] - points[k] for k in range(len(points))]
+    longest = max(range(len(edges)), key=lambda k: (round(edges[k].length, 5), -k))
+    d = edges[longest].normalized()
+    return [Vector((p.x * d.x + p.y * d.y, p.y * d.x - p.x * d.y)) for p in points]
 
 
 class Piece:
@@ -240,21 +497,31 @@ class Piece:
         self.paint(before, material)
 
     def finish(self, materials):
-        """The mesh, its normals pointing out and its faces box-projected at one UV unit a metre."""
+        """The mesh, its normals pointing out and its faces box-projected, each at its picture's own size."""
         bm = self.bm
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         uv = bm.loops.layers.uv.new("UVMap")
         for f in bm.faces:
             n = f.normal
             ax = max(range(3), key=lambda i: (abs(n[i]), -i))
+            points = []
             for loop in f.loops:
                 co = loop.vert.co
                 if ax == 0:
-                    loop[uv].uv = (co.y if n.x > 0 else -co.y, co.z)
+                    points.append(Vector((co.y if n.x > 0 else -co.y, co.z)))
                 elif ax == 1:
-                    loop[uv].uv = (-co.x if n.y > 0 else co.x, co.z)
+                    points.append(Vector((-co.x if n.y > 0 else co.x, co.z)))
                 else:
-                    loop[uv].uv = (co.x, co.y if n.z > 0 else -co.y)
+                    points.append(Vector((co.x, co.y if n.z > 0 else -co.y)))
+            material = self.materials[f.material_index]
+            if material in ALONG:
+                points = along(points)
+            metres = PICTURES[material][3] if material in PICTURES else 1.0
+            for loop, at in zip(f.loops, points):
+                loop[uv].uv = at / metres
+        # In triangles, once every face has its UVs: a normal map needs tangents, which Blender makes of none larger than
+        # four sides.
+        bmesh.ops.triangulate(bm, faces=bm.faces)
         me = bpy.data.meshes.new(self.name)
         bm.to_mesh(me)
         bm.free()
@@ -333,10 +600,10 @@ def barrier(mats):
     return p.finish(mats)
 
 
-def build():
+def build(pictures):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    mats = make_materials()
+    mats = make_materials(*paint_kit(pictures))
     meshes = {
         "yard_floor": yard_floor(mats),
         "crate": crate(mats),
@@ -365,7 +632,8 @@ def export_glb(path):
         export_yup=True,
         export_apply=True,
         export_normals=True,
-        export_tangents=False,
+        export_tangents=True,
+        export_image_format="AUTO",
         export_texcoords=True,
         export_attributes=False,
         export_vertex_color="NONE",
@@ -454,16 +722,19 @@ def yard_layout(scene, meshes):
 
 def main():
     opts = parse_args()
-    scene, meshes = build()
-    export_glb(opts["out"])
-    if opts["render"]:
-        render_setup(scene)
-        look(scene, at=(-0.6, 2.0, 0.7), frm=(4.5, -7.5, 4.0), lens=32)
-        render(scene, os.path.join(opts["render"], "kit.png"))
-        yard_layout(scene, meshes)
-        bpy.data.objects.remove(scene.camera)
-        look(scene, at=(1.0, 4.0, 1.0), frm=(-6.5, -8.0, 1.6), lens=24)
-        render(scene, os.path.join(opts["render"], "yard.png"))
+    paint_boxes(opts["textures"])
+    # The kit's own pictures go into its file as they are written here, and are kept nowhere else.
+    with tempfile.TemporaryDirectory() as pictures:
+        scene, meshes = build(pictures)
+        export_glb(opts["out"])
+        if opts["render"]:
+            render_setup(scene)
+            look(scene, at=(-0.6, 2.0, 0.7), frm=(4.5, -7.5, 4.0), lens=32)
+            render(scene, os.path.join(opts["render"], "kit.png"))
+            yard_layout(scene, meshes)
+            bpy.data.objects.remove(scene.camera)
+            look(scene, at=(1.0, 4.0, 1.0), frm=(-6.5, -8.0, 1.6), lens=24)
+            render(scene, os.path.join(opts["render"], "yard.png"))
 
 
 main()

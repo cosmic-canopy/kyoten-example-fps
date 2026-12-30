@@ -104,6 +104,20 @@
         "src/player/player.records.json": 3
       },
       "why": "The player's feet are heard (kyoten's KYR-15; its docs/design/audio.md § Decided, 2026-12-28 and 29): feet.kama, 50 lines, is Feet, a component naming a footstep, a jump and a landing and how far apart the footsteps are, and tread, a processor that asks for each as it happens; fps.records.json gains 5, the three sounds and Feet on the player; and player.records.json one, tread's phase and what it runs after."
+    },
+    {
+      "date": "2026-12-30",
+      "lines": 170,
+      "files": {
+        "content/fps.records.json": 17,
+        "content/scenes/yard/zone.0.0.records.json": 44,
+        "src/app.kama": 2,
+        "src/fps.records.json": 1,
+        "src/player/feet.kama": 50,
+        "src/player/player.kama": 53,
+        "src/player/player.records.json": 3
+      },
+      "why": "textures (kyoten's docs/design/rendering.md § Decided, 2026-12-30, question 64), 2 lines: the floor and the blue crate each take a second line, for the pictures they are painted with and how those are laid. The kit's own pictures take none, since its file holds them."
     }
   ]
 }

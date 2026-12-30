@@ -1,8 +1,10 @@
 { "place": {
     "floor":  { "prefab": "block", "values": { "WorldTransform": { "position": { "y": -0.5 }, "scale": { "x": 20, "y": 1, "z": 20 } },
-                                               "Material": { "color": { "r": 0.15, "g": 0.55, "b": 0.15 } } } },
+                                               "Material": { "color": { "r": 0.15, "g": 0.55, "b": 0.15 }, "roughness": 0.9, "colorTexture": "textures/slabs.png",
+                                                             "normalTexture": "textures/slabs_normal.png", "textureScale": { "x": 10, "y": 10 } } } },
     "crate":  { "prefab": "block", "values": { "WorldTransform": { "position": { "y": 1, "z": -5 }, "scale": { "x": 2, "y": 2, "z": 2 } },
-                                               "Material": { "color": { "r": 0.1, "g": 0.2, "b": 0.9 } } } },
+                                               "Material": { "color": { "r": 0.1, "g": 0.2, "b": 0.9 }, "roughness": 0.8, "colorTexture": "textures/planks.png",
+                                                             "normalTexture": "textures/planks_normal.png", "textureScale": { "x": 2, "y": 2 } } } },
     "player": { "prefab": "player", "values": { "WorldTransform": { "position": { "y": 1 } } } },
     "wall_north_1": { "prefab": "wall", "values": { "WorldTransform": { "position": { "x": -8, "z": -9.8 } } } },
     "wall_north_2": { "prefab": "wall", "values": { "WorldTransform": { "position": { "x": -4, "z": -9.8 } } } },

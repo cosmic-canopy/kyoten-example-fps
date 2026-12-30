@@ -687,6 +687,16 @@
       "audio": 62712,
       "code": 1340174,
       "why": "a placed sound narrowed near the listener and above or below it, and a sound's placing settings set as it plays (@kama/audio 3f9ad4c, its AUD-30's steps 7a and 7b): 117 B, most of it in the page's audio program. Measured with @kama/graphics at b47ac78, as the record before; at 1bebd88, before its instancing, the same change was 333 B, 1,336,654 in all."
+    },
+    {
+      "date": "2026-12-30",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1270338,
+      "js": 27142,
+      "audio": 62681,
+      "code": 1360161,
+      "why": "textures, kyoten's step 14 (its docs/design/rendering.md § Decided, 2026-12-30), 19,987 B: the kit's own pictures drawn, and the four the yard's records name, each read, handed to the platform and decoded when it is first drawn. The decoders themselves were here before, with the glTF loader. Measured with @kama/graphics at 887f7e6 and @kama/audio at 53c8b7e, and not split between them, but for the audio program, 31 B less. The pictures are not code: the kit's file is 1,209,840 B where it was 505,436, and the four beside it are 401,573 B."
     }
   ]
 }
