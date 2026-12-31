@@ -707,6 +707,16 @@
       "audio": 62681,
       "code": 1359217,
       "why": "@kama/graphics from 887f7e6 to f73510b (kyoten's docs/design/rendering.md § Decided, 2026-12-30): 944 B less. Each instance's record is kept as the GPU reads it, so the code that packed one a byte at a time is gone, 913 B of wasm. The other 31 are the page's JS, measured on Linux where the record before was on Windows: this same JS with Windows's line endings (kyoten's KY-79) is 82 B more."
+    },
+    {
+      "date": "2026-12-30",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1276276,
+      "js": 27120,
+      "audio": 65300,
+      "code": 1368696,
+      "why": "a sound faces the way its entity does and may have a cone, a far one loses its highs to the air, and a wall can muffle one (@kama/audio's AUD-30, its steps 7d and 7e, at 151884d; kyoten's docs/design/audio.md § Decided, 2026-12-30), 8,535 B: 5,916 in the page and 2,619 in the audio program its browser mixes in, each of which holds the voice's cone and its filter. This game's three sounds are not placed, so it sounds as it did. Measured with @kama/graphics at 887f7e6, which kyoten builds on still, so the 8,535 are over the record before the last: at f73510b, which the last is measured with, it is about 944 B less."
     }
   ]
 }
