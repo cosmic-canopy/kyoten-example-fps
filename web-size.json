@@ -737,6 +737,16 @@
       "audio": 65282,
       "code": 1369035,
       "why": "454 B with no code grown: kyoten's 956897b added two functions no game calls, for the engine's tests, and each line below them in draw.kama and pictures.kama moved by two or three. A trap carries its line, so 1,474 bytes of the wasm differ, its size before brotli the same 5,660,757 B, and brotli packs them 454 B worse."
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1275724,
+      "js": 27154,
+      "audio": 65282,
+      "code": 1368160,
+      "why": "875 B less, 956 of the wasm less and 81 of the JS more, on @kama/graphics d821986: a scene keeps each instance's record as the GPU reads it, so what packed one at each render is gone (its GFX-2), and Khronos's PBR Neutral joins the tone curves (its GFX-28; kyoten's docs/design/rendering.md § Decided, 2026-12-30), which every game that draws carries. By the library's own cube the first is 707 B less and the second 439 B more; here the two are not split. The JS is the same 80,239 B with the same tokens but two addresses, in another order, which brotli packs 81 B worse. The base, kyoten 2a8878b on 887f7e6, measured its record on this machine to the byte."
     }
   ]
 }
