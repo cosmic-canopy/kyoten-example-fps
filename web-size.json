@@ -717,6 +717,16 @@
       "audio": 65300,
       "code": 1368696,
       "why": "a sound faces the way its entity does and may have a cone, a far one loses its highs to the air, and a wall can muffle one (@kama/audio's AUD-30, its steps 7d and 7e, at 151884d; kyoten's docs/design/audio.md § Decided, 2026-12-30), 8,535 B: 5,916 in the page and 2,619 in the audio program its browser mixes in, each of which holds the voice's cone and its filter. This game's three sounds are not placed, so it sounds as it did. Measured with @kama/graphics at 887f7e6, which kyoten builds on still, so the 8,535 are over the record before the last: at f73510b, which the last is measured with, it is about 944 B less."
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1276226,
+      "js": 27073,
+      "audio": 65282,
+      "code": 1368581,
+      "why": "a sound at a side is never in one ear alone, and one near is as plainly on its side (@kama/audio's decision 136; kyoten's docs/design/audio.md § Decided, 2026-12-30), 115 B less, 50 of the wasm, 47 of the JS and 18 of the audio program: one more setting of a sound's record and one product in a voice's pan, which brotli packs no larger. This game's three sounds are not placed, so it sounds as it did. Measured with @kama/graphics at 887f7e6, which kyoten builds on still."
     }
   ]
 }
