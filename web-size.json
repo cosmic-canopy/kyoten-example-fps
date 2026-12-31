@@ -727,6 +727,16 @@
       "audio": 65282,
       "code": 1368581,
       "why": "a sound at a side is never in one ear alone, and one near is as plainly on its side (@kama/audio's decision 136; kyoten's docs/design/audio.md § Decided, 2026-12-30), 115 B less, 50 of the wasm, 47 of the JS and 18 of the audio program: one more setting of a sound's record and one product in a voice's pan, which brotli packs no larger. This game's three sounds are not placed, so it sounds as it did. Measured with @kama/graphics at 887f7e6, which kyoten builds on still."
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1276680,
+      "js": 27073,
+      "audio": 65282,
+      "code": 1369035,
+      "why": "454 B with no code grown: kyoten's 956897b added two functions no game calls, for the engine's tests, and each line below them in draw.kama and pictures.kama moved by two or three. A trap carries its line, so 1,474 bytes of the wasm differ, its size before brotli the same 5,660,757 B, and brotli packs them 454 B worse."
     }
   ]
 }
