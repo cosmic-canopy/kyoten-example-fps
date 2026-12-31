@@ -747,6 +747,16 @@
       "audio": 65282,
       "code": 1368160,
       "why": "875 B less, 956 of the wasm less and 81 of the JS more, on @kama/graphics d821986: a scene keeps each instance's record as the GPU reads it, so what packed one at each render is gone (its GFX-2), and Khronos's PBR Neutral joins the tone curves (its GFX-28; kyoten's docs/design/rendering.md § Decided, 2026-12-30), which every game that draws carries. By the library's own cube the first is 707 B less and the second 439 B more; here the two are not split. The JS is the same 80,239 B with the same tokens but two addresses, in another order, which brotli packs 81 B worse. The base, kyoten 2a8878b on 887f7e6, measured its record on this machine to the byte."
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1277374,
+      "js": 27182,
+      "audio": 65421,
+      "code": 1369977,
+      "why": "1,817 B more, 1,650 of the wasm, 28 of the JS and 139 of the audio program, on @kama/audio 06dc7a7: a placed sound's pitch bends as it passes (kyoten's docs/design/audio.md § Decided, 2026-12-31), which every mixer's update carries: how fast each goes along the line to the listener, the two ramps its pitch is aimed by, and where a change sent now lands, which the page's JS looks up in the newest post. The demo places none of its sounds, so it sounds as it did."
     }
   ]
 }
