@@ -17,11 +17,15 @@ THE PIECES, each a glTF mesh of that name, its size in metres (x by y by z, glTF
   - `wall`         4 by 3 by 0.4: a concrete wall, two ribs a side and a darker cap
   - `pillar`       0.8 by 3 by 0.8: a concrete column, its base and cap darker, a yellow band between black ones
   - `barrier`      2 by 0.8 by 0.6: a concrete road barrier, the safety-shape profile
+  - `stand`        0.5 by 1.03 by 0.3: a steel foot, a post and the bar a target's plate is hinged on, 1 m up
+  - `plate`        0.4 by 0.5 by 0.03: a target's steel plate, painted yellow, its corners cut
+  - `gun`          0.05 by 0.2 by 0.3: a pistol, for the player's hand
 
 THE PIECE CONTRACT:
   - Metres, +Y up and the front facing -Z in glTF, as kyoten's coordinates are (Blender: Z up, front +Y).
   - A piece's origin is its ground contact, at the centre of its footprint, so a record standing it on the ground places
-    it at y 0. The floor's is its walking surface, its slabs below it.
+    it at y 0. The floor's is its walking surface, its slabs below it; the plate's is its hinge, the middle of its lower
+    edge, so turning it about X lays it down; and the gun's is the back of its slide, above the grip.
   - A primitive a material. Each is a colour, and most a grey picture multiplied by it, so one picture serves every tone
     of concrete; the wall's concrete and the crate's boards have a normal map too, and paint and steel one of how rough
     they are. Every face is UV-mapped by a box projection, a picture as many metres wide as `PICTURES` says, the wooden
@@ -68,6 +72,8 @@ MATERIALS = {
     "slab_a": ((0.58, 0.58, 0.56), 0.95, 0.0),
     "slab_b": ((0.50, 0.50, 0.48), 0.95, 0.0),
     "joint": ((0.22, 0.22, 0.21), 1.0, 0.0),
+    "gun_dark": ((0.12, 0.12, 0.13), 0.55, 0.3),
+    "gun_grey": ((0.34, 0.34, 0.35), 0.40, 0.6),
 }
 
 # What each is painted with: a grey picture its colour multiplies, a normal map and a picture of how rough it is, None
@@ -496,6 +502,16 @@ class Piece:
         self.bm.faces.new(tuple(b))
         self.paint(before, material)
 
+    def cut(self, material, outline, y0, y1):
+        """An outline in Blender's (x, z) plane, cut from a sheet that runs from `y0` to `y1`, its faces flat."""
+        before = set(self.bm.faces)
+        a = [self.bm.verts.new((x, y0, z)) for (x, z) in outline]
+        b = [self.bm.verts.new((x, y1, z)) for (x, z) in outline]
+        self.band(a, b)
+        self.bm.faces.new(tuple(reversed(a)))
+        self.bm.faces.new(tuple(b))
+        self.paint(before, material)
+
     def finish(self, materials):
         """The mesh, its normals pointing out and its faces box-projected, each at its picture's own size."""
         bm = self.bm
@@ -600,6 +616,36 @@ def barrier(mats):
     return p.finish(mats)
 
 
+def stand(mats):
+    p = Piece("stand")
+    p.box("metal_dark", -0.25, 0.25, -0.15, 0.15, 0.0, 0.04, bevel=0.008)
+    p.box("metal_dark", -0.03, 0.03, -0.03, 0.03, 0.04, 0.97)
+    p.box("metal_dark", -0.21, 0.21, -0.03, 0.03, 0.97, 1.03, bevel=0.008)
+    return p.finish(mats)
+
+
+def plate(mats):
+    p = Piece("plate")
+    w, h, c = 0.20, 0.50, 0.08
+    p.cut("paint_yellow", [(-w, 0.0), (w, 0.0), (w, h - c), (w - c, h), (-w + c, h), (-w, h - c)], -0.015, 0.015)
+    return p.finish(mats)
+
+
+def gun(mats):
+    p = Piece("gun")
+    p.box("gun_grey", -0.018, 0.018, 0.0, 0.28, 0.0, 0.045, bevel=0.005)
+    p.box("gun_dark", -0.016, 0.016, 0.01, 0.25, -0.03, 0.0, bevel=0.003)
+    p.box("gun_dark", -0.008, 0.008, 0.28, 0.295, 0.012, 0.030, bevel=0.002)
+    p.turned_box("gun_dark", (0.0, 0.025, -0.085), (0.034, 0.055, 0.12), "X", math.radians(-14), bevel=0.006)
+    p.box("gun_dark", -0.005, 0.005, 0.058, 0.115, -0.060, -0.053)
+    p.box("gun_dark", -0.005, 0.005, 0.108, 0.115, -0.053, -0.030)
+    p.box("gun_dark", -0.003, 0.003, 0.074, 0.081, -0.050, -0.030)
+    p.box("gun_dark", -0.003, 0.003, 0.262, 0.272, 0.045, 0.056)
+    for x in (-0.010, 0.006):
+        p.box("gun_dark", x, x + 0.004, 0.008, 0.018, 0.045, 0.056)
+    return p.finish(mats)
+
+
 def build(pictures):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -612,13 +658,19 @@ def build(pictures):
         "wall": wall(mats),
         "pillar": pillar(mats),
         "barrier": barrier(mats),
+        "stand": stand(mats),
+        "plate": plate(mats),
+        "gun": gun(mats),
     }
     # The row the file stands its pieces in, on the floor, Blender's (x, y).
     row = {"yard_floor": (0.0, 0.0), "wall": (-6.0, 2.0), "pillar": (-3.0, 2.0), "barrier": (-0.5, 2.0),
-           "crate": (2.0, 2.0), "barrel": (3.6, 2.0), "barrel_blue": (4.6, 2.0)}
-    for name in ("yard_floor", "wall", "pillar", "barrier", "crate", "barrel", "barrel_blue"):
+           "crate": (2.0, 2.0), "barrel": (3.6, 2.0), "barrel_blue": (4.6, 2.0),
+           "stand": (5.8, 2.0), "plate": (5.8, 2.0), "gun": (7.0, 2.0)}
+    # Off the floor: the plate on its hinge, and the gun as high as a hand holds it.
+    raised = {"plate": 1.0, "gun": 1.2}
+    for name in ("yard_floor", "wall", "pillar", "barrier", "crate", "barrel", "barrel_blue", "stand", "plate", "gun"):
         ob = bpy.data.objects.new(name, meshes[name])
-        ob.location = (*row[name], 0.0)
+        ob.location = (*row[name], raised.get(name, 0.0))
         scene.collection.objects.link(ob)
     return scene, meshes
 

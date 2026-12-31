@@ -1,0 +1,3 @@
+{ "components": { "Hit": { "combine": "First", "note": "a shot that struck its entity: of two in one step, one is delivered" },
+                  "Plate": { "requires": ["Hit"] } },
+  "processors": { "topple": { "phase": "Update" } } }

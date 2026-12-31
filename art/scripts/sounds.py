@@ -1,9 +1,12 @@
-"""The player's sounds, made from arithmetic alone: four footsteps, a jump and a landing, simple ones to be replaced by
-recordings. Python 3's own library and nothing else. From the game's folder: `python3 art/scripts/sounds.py`
+"""The demo's sounds, made from arithmetic alone: the player's four footsteps, a jump and a landing, its gun's shot,
+and a steel plate struck; simple ones, to be replaced by recordings. Python 3's own library and nothing else. From the
+game's folder: `python3 art/scripts/sounds.py`
 
 Each is one channel of 16-bit samples at 48 kHz, the mixer's own rate. A foot on the ground is a low knock that drops in
 pitch as it dies away, and a scrape of filtered noise; each footstep has its own knock, scrape and timing, so a walk does
-not sound like one file repeated. The noise is seeded, so two runs write the same bytes.
+not sound like one file repeated. The shot is a crack of bright noise over a deep thump, then a short rumble; the plate
+rings as a free steel plate does, its partials out of tune with one another, the high ones gone first. The noise is
+seeded, so two runs write the same bytes.
 """
 import math, random, struct
 from pathlib import Path
@@ -84,6 +87,26 @@ def land():
     write("land", s, 0.8)
 
 
+def shot():
+    """The gun: a crack, the thump under it, and the rumble it leaves."""
+    noise = random.Random(21)
+    s = silence(0.45)
+    scrape(s, 0.0, 9000, 900, 0.05, 1.6, 0.0008, noise)
+    knock(s, 0.0, 260, 55, 0.16, 1.1)
+    scrape(s, 0.004, 1400, 120, 0.4, 0.9, 0.003, noise)
+    write("shot", s, 0.8)
+
+
+def ring():
+    """A steel plate struck: each partial a free plate's, by its ratio to the lowest, dying away faster the higher it is."""
+    noise = random.Random(22)
+    s = silence(2.2)
+    scrape(s, 0.0, 8000, 2000, 0.02, 0.5, 0.0005, noise)
+    for ratio, level, seconds in ((1.0, 1.0, 2.2), (1.73, 0.6, 1.6), (2.33, 0.55, 1.2), (3.91, 0.35, 0.7), (5.95, 0.25, 0.4)):
+        knock(s, 0.0, 640 * ratio, 640 * ratio, seconds, level)
+    write("ring", s, 0.8)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     step(1, 150, 72, 0.060, 1700)
@@ -92,3 +115,5 @@ if __name__ == "__main__":
     step(4, 144, 70, 0.064, 1800)
     jump()
     land()
+    shot()
+    ring()

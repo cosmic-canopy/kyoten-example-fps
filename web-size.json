@@ -767,6 +767,16 @@
       "audio": 65421,
       "code": 1373482,
       "why": "3,505 B more, 3,335 of the wasm and 170 of the JS, on @kama/graphics 2d332e1 and @kama/gpu 0.1.2 (069f1a9): a program can ask what each pass of a frame took the GPU, off until it asks (kyoten's docs/design/rendering.md § Decided, 2026-12-31). In @kama/graphics' own cube 4,032 B, 800 of them @kama/gpu's query sets, indirect draws and render bundles and 3,232 the times; it is in every program that draws, as a program turns it on as it runs"
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1318459,
+      "js": 27392,
+      "audio": 65421,
+      "code": 1411272,
+      "why": "37,790 B more: the first weapon and targets (kyoten's docs/design/examples.md § Decided, 2026-12-31, question 67). By function, in raw bytes, 177,173 more, against the game as it was on the same engine, both before Doppler and the GPU's times joined it: 72,620 are the generated world's for three more prefabs, the loose crate, the loose drum and the target, laid, placed, made and let go; 30,792 are bodies that move, which no prefab of the game had, their maps, their places written and read; 22,095 read the records of the components those hold, the gun's, a body's, its motion and a push among them; 12,559 are the ray, from the processor to Jolt's narrow phase; and 6,191 are the game's own gun and plates. The rest is main, 25,301, where most of what it calls is laid in line, and small pieces."
     }
   ]
 }

@@ -1,0 +1,39 @@
+import { std::math::F32Vec3, std::math::F32Quat, std::num::clamp, kyoten::frame::PlaySound, kyoten::frame::SoundId,
+         kyoten::frame::Time, kyoten::world::RelativeTransform };
+export { Hit, Plate, topple };
+
+// A shot that struck what holds this, sent to it, and spent by whoever answers it.
+@generate(Serializable, Deserializable)
+type value Hit {
+    @field public bool landed = false;
+    public default ctor make() { }
+    public ctor struck() { this.landed = true; }
+}
+
+// A steel plate on a hinge, a target: the seconds it takes to fall, lies there and takes to rise, and its ring. The last
+// is what `topple` keeps: the seconds since it was knocked down, below 0 while it stands.
+@generate(Serializable, Deserializable)
+type value Plate {
+    @field public float32 falls = 0.25;
+    @field public float32 lies = 2;
+    @field public float32 rises = 0.5;
+    @field public SoundId ring;
+    @field public float32 since = -1;
+    public default ctor make() { this.ring = SoundId.none(); }
+}
+
+// Each step: a plate struck rings, and one that stood falls back about its hinge, lies, and stands again.
+fn void topple(ref Plate plate, ref Hit hit, ref RelativeTransform place, const ref Time time, ref PlaySound sounds) {
+    if (hit.landed) {
+        hit.landed = false;
+        sounds.add(sound: plate.ring, at: place.world());
+        if (plate.since < 0.0) { plate.since = 0.0; }
+    }
+    if (plate.since < 0.0) { return; }
+    plate.since = plate.since + time.dt;
+    float32 rising = plate.since - plate.falls - plate.lies;
+    float32 down = rising > 0.0 ? 1.0 - rising / plate.rises : plate.since / plate.falls;
+    down = clamp(x: down, lo: 0.0, hi: 1.0);
+    place.rotation = F32Quat.fromAxisAngle(axis: F32Vec3.unitX(), rad: down * down * 1.5707964);
+    if (rising >= plate.rises) { plate.since = -1.0; }
+}

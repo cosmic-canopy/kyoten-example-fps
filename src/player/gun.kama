@@ -1,0 +1,47 @@
+import { std::math::F32Vec3, kyoten::frame::Handle, kyoten::frame::PlaySound, kyoten::frame::SoundId, kyoten::frame::WorldPlace,
+         kyoten::frame::CollisionLayerId, kyoten::world::WorldTransform, kyoten::world::RelativeTransform,
+         kyoten::world::CurrentValue, kyoten::world::SendValue, kyoten::world::RayQuery, kyoten::physics::Push,
+         fps::generated::Actions, fps::targets::Hit };
+export { Gun, shoot };
+
+// The player's gun, written at its root: the head it shoots from, written in records as its path, the collision layer a
+// shot is cast as, how far it reaches in metres, how hard it shoves what it strikes in newton seconds, and its sound.
+@generate(Serializable, Deserializable)
+type value Gun {
+    @field public Handle head = Handle.none();
+    @field public CollisionLayerId layer;
+    @field public float32 range = 100;
+    @field public float32 shove = 120;
+    @field public SoundId sound;
+    public default ctor make() {
+        this.layer = CollisionLayerId.make();
+        this.sound = SoundId.none();
+    }
+}
+
+// Each step the trigger is pressed, once physics has moved the player: one shot, from the simulated head straight ahead,
+// so the same inputs make the same shot whatever was drawn. What it meets first is sent a `Hit`, which a target answers
+// and a wall does not hold, and a push, which moves a loose crate and nothing that stands fast.
+fn void shoot(const ref Gun gun, const ref WorldTransform body, Handle me, const ref Actions input,
+              const ref CurrentValue<RelativeTransform> places, const ref RayQuery rays, ref SendValue<Hit> hits,
+              ref SendValue<Push> pushes, ref PlaySound sounds) {
+    if (!input.fire.pressed) { return; }
+    sounds.add(sound: gun.sound, at: body.world());
+    match (places.get(of: gun.head)) {
+        case Here(value: head): {
+            WorldPlace eye = head.world();
+            F32Vec3 ahead = eye.rotation().rotate(v: F32Vec3.of(x: 0.0, y: 0.0, z: -1.0));
+            match (rays.closest(from: eye, direction: ahead, range: gun.range, layer: gun.layer, ignoring: me)) {
+                case Some(value: met): {
+                    hits.add(to: met.body, value: Hit.struck());
+                    Push shove = Push.make();
+                    shove.impulse = ahead * gun.shove;
+                    pushes.add(to: met.body, value: shove);
+                }
+                case None: { }
+            };
+        }
+        case Gone: { }
+        case Unloaded: { }
+    };
+}

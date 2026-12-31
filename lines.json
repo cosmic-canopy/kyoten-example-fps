@@ -118,6 +118,23 @@
         "src/player/player.records.json": 3
       },
       "why": "textures (kyoten's docs/design/rendering.md § Decided, 2026-12-30, question 64), 2 lines: the floor and the blue crate each take a second line, for the pictures they are painted with and how those are laid. The kit's own pictures take none, since its file holds them."
+    },
+    {
+      "date": "2026-12-31",
+      "lines": 273,
+      "files": {
+        "content/fps.records.json": 30,
+        "content/scenes/yard/zone.0.0.records.json": 48,
+        "src/app.kama": 2,
+        "src/fps.records.json": 2,
+        "src/player/feet.kama": 50,
+        "src/player/gun.kama": 45,
+        "src/player/player.kama": 53,
+        "src/player/player.records.json": 4,
+        "src/targets/plate.kama": 36,
+        "src/targets/targets.records.json": 3
+      },
+      "why": "its first weapon and targets (kyoten's docs/design/examples.md § Decided, 2026-12-31, question 67), 103 lines: the gun, which asks physics for a ray and sends what it met a hit and a push; the plates that fall, ring and stand again; the Shot collision layer; four targets in the yard; and the prefabs, sounds and binding they take."
     }
   ]
 }

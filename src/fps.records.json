@@ -1,1 +1,2 @@
-{ "backends": { "kyoten::physics::Physics": "physics_jolt::Jolt" } }
+{ "collisionMatrix": [ { "name": "Shot", "meets": ["Default"] } ],
+  "backends": { "kyoten::physics::Physics": "physics_jolt::Jolt" } }
