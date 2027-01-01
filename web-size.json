@@ -757,6 +757,16 @@
       "audio": 65421,
       "code": 1369977,
       "why": "1,817 B more, 1,650 of the wasm, 28 of the JS and 139 of the audio program, on @kama/audio 06dc7a7: a placed sound's pitch bends as it passes (kyoten's docs/design/audio.md § Decided, 2026-12-31), which every mixer's update carries: how fast each goes along the line to the listener, the two ramps its pitch is aimed by, and where a change sent now lands, which the page's JS looks up in the newest post. The demo places none of its sounds, so it sounds as it did."
+    },
+    {
+      "date": "2026-12-31",
+      "kama": "0.9.1232+g94f35abb",
+      "emcc": "7.0.4",
+      "wasm": 1280709,
+      "js": 27352,
+      "audio": 65421,
+      "code": 1373482,
+      "why": "3,505 B more, 3,335 of the wasm and 170 of the JS, on @kama/graphics 2d332e1 and @kama/gpu 0.1.2 (069f1a9): a program can ask what each pass of a frame took the GPU, off until it asks (kyoten's docs/design/rendering.md § Decided, 2026-12-31). In @kama/graphics' own cube 4,032 B, 800 of them @kama/gpu's query sets, indirect draws and render bundles and 3,232 the times; it is in every program that draws, as a program turns it on as it runs"
     }
   ]
 }
