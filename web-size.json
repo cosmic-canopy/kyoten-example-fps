@@ -777,6 +777,16 @@
       "audio": 65421,
       "code": 1411272,
       "why": "37,790 B more: the first weapon and targets (kyoten's docs/design/examples.md § Decided, 2026-12-31, question 67). By function, in raw bytes, 177,173 more, against the game as it was on the same engine, both before Doppler and the GPU's times joined it: 72,620 are the generated world's for three more prefabs, the loose crate, the loose drum and the target, laid, placed, made and let go; 30,792 are bodies that move, which no prefab of the game had, their maps, their places written and read; 22,095 read the records of the components those hold, the gun's, a body's, its motion and a push among them; 12,559 are the ray, from the processor to Jolt's narrow phase; and 6,191 are the game's own gun and plates. The rest is main, 25,301, where most of what it calls is laid in line, and small pieces."
+    },
+    {
+      "date": "2027-01-01",
+      "kama": "0.9.1523+ge6635a99",
+      "emcc": "7.0.4",
+      "wasm": 1351452,
+      "js": 27334,
+      "audio": 69499,
+      "code": 1448285,
+      "why": "37,013 B more, 32,993 of the wasm and 4,078 of the audio program, and 58 fewer of the JS: kama 0.9.1232 to 0.9.1523 and its const rules, on the packages' commits that hold them (kyoten's KYR-107). The game does nothing it did not. It was 39,378 more until each prefab's start and placement, and the world's loading, became functions of their own, which keeps a debug frame under its 64 KiB. Of the rest, kama's check that nothing is written while a borrow into it is live is the part measured: 55,320 B of the wasm now, this same build with the check compiled out being 1,296,132 B of wasm. What the check took on 0.9.1232 is not measured here; in @kama/graphics' own cube, where both compilers were, it grew by 6,463 of that cube's 10,367 B, since a type some Shared holds is also guarded while its own operator[] runs. The audio program's 4,078 B are not told apart."
     }
   ]
 }
